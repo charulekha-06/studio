@@ -1,0 +1,41 @@
+export type CareRecipient = {
+  id: string;
+  name: string;
+  type: "infant" | "senior";
+  avatarUrl: string;
+};
+
+export type Appointment = {
+  id: string;
+  title: string;
+  doctor: string;
+  date: Date;
+  status: "scheduled" | "completed" | "canceled";
+  recipientId: string;
+};
+
+export type Medication = {
+  id: string;
+  name: string;
+  dosage: string;
+  time: string;
+  frequency: string;
+  recipientId: string;
+};
+
+export type NutritionLog = {
+  id: string;
+  food: string;
+  calories: number;
+  time: string;
+  date: Date;
+  recipientId: string;
+};
+
+export type Vaccination = {
+  id: string;
+  name: string;
+  date: Date;
+  status: "administered" | "due";
+  recipientId: string;
+};

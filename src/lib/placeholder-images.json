@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "infant-avatar",
+      "description": "An avatar for an infant.",
+      "imageUrl": "https://images.unsplash.com/photo-1665578329871-146310675b2a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFieSUyMHBob3RvfGVufDB8fHx8MTc1OTMxMTU5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "baby photo"
+    },
+    {
+      "id": "senior-avatar",
+      "description": "An avatar for a senior.",
+      "imageUrl": "https://images.unsplash.com/photo-1570840934411-dcd8116cb41b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzZW5pb3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk0MjMxMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "senior portrait"
+    }
+  ]
 }

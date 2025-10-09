@@ -25,7 +25,7 @@ import { PlusCircle } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 
 export default function AppointmentsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
@@ -62,10 +62,10 @@ export default function AppointmentsPage() {
                     <TableCell className="font-medium">
                       {apt.recipientId === "1" ? "Baby Leo" : "Grandma May"}
                     </TableCell>
-                    <TableCell>{apt.title}</TableCell>
+                    <TableCell>{t(apt.title)}</TableCell>
                     <TableCell>{apt.doctor}</TableCell>
                     <TableCell>
-                      {apt.date.toLocaleDateString("en-US", {
+                      {apt.date.toLocaleDateString(language, {
                         year: "numeric",
                         month: "long",
                         day: "numeric",

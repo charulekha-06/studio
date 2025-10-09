@@ -87,5 +87,21 @@
   "header_profile": "Profile",
   "header_log_out": "Log out",
   "toast_error_title": "Error",
-  "toast_error_description": "Failed to generate suggestions."
+  "toast_error_description": "Failed to generate suggestions.",
+  "appointment_title_1": "6-Month Checkup",
+  "appointment_title_2": "Cardiology Follow-up",
+  "appointment_title_3": "4-Month Checkup",
+  "appointment_title_4": "Eye Exam",
+  "medication_name_1": "Vitamin D Drops",
+  "medication_name_2": "Lisinopril",
+  "medication_name_3": "Metformin",
+  "medication_name_4": "Atorvastatin",
+  "food_name_1": "Avocado Puree",
+  "food_name_2": "Oatmeal with Berries",
+  "food_name_3": "Sweet Potato Mash",
+  "food_name_4": "Grilled Salmon & Asparagus",
+  "vaccine_name_1": "DTaP (Dose 3)",
+  "vaccine_name_2": "Hib (Dose 3)",
+  "vaccine_name_3": "Influenza (Flu)",
+  "vaccine_name_4": "Pneumococcal"
 }

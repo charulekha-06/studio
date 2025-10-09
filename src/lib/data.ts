@@ -13,7 +13,7 @@ export const careRecipients: CareRecipient[] = [
 export const appointments: Appointment[] = [
   {
     id: "1",
-    title: "6-Month Checkup",
+    title: "appointment_title_1", // 6-Month Checkup
     doctor: "Dr. Anya Sharma",
     date: new Date(new Date().setDate(new Date().getDate() + 7)),
     status: "scheduled",
@@ -21,7 +21,7 @@ export const appointments: Appointment[] = [
   },
   {
     id: "2",
-    title: "Cardiology Follow-up",
+    title: "appointment_title_2", // Cardiology Follow-up
     doctor: "Dr. Ben Carter",
     date: new Date(new Date().setDate(new Date().getDate() + 14)),
     status: "scheduled",
@@ -29,7 +29,7 @@ export const appointments: Appointment[] = [
   },
   {
     id: "3",
-    title: "4-Month Checkup",
+    title: "appointment_title_3", // 4-Month Checkup
     doctor: "Dr. Anya Sharma",
     date: new Date("2024-05-10T10:00:00"),
     status: "completed",
@@ -37,7 +37,7 @@ export const appointments: Appointment[] = [
   },
     {
     id: "4",
-    title: "Eye Exam",
+    title: "appointment_title_4", // Eye Exam
     doctor: "Dr. Evelyn Reed",
     date: new Date(new Date().setDate(new Date().getDate() + 30)),
     status: "scheduled",
@@ -48,7 +48,7 @@ export const appointments: Appointment[] = [
 export const medications: Medication[] = [
   {
     id: "1",
-    name: "Vitamin D Drops",
+    name: "medication_name_1", // Vitamin D Drops
     dosage: "400 IU",
     time: "9:00 AM",
     frequency: "Daily",
@@ -56,7 +56,7 @@ export const medications: Medication[] = [
   },
   {
     id: "2",
-    name: "Lisinopril",
+    name: "medication_name_2", // Lisinopril
     dosage: "10mg",
     time: "8:00 AM",
     frequency: "Daily",
@@ -64,7 +64,7 @@ export const medications: Medication[] = [
   },
   {
     id: "3",
-    name: "Metformin",
+    name: "medication_name_3", // Metformin
     dosage: "500mg",
     time: "8:00 PM",
     frequency: "Daily",
@@ -72,7 +72,7 @@ export const medications: Medication[] = [
   },
   {
     id: "4",
-    name: "Atorvastatin",
+    name: "medication_name_4", // Atorvastatin
     dosage: "20mg",
     time: "8:00 PM",
     frequency: "Daily",
@@ -83,7 +83,7 @@ export const medications: Medication[] = [
 export const nutritionLogs: NutritionLog[] = [
   {
     id: "1",
-    food: "Avocado Puree",
+    food: "food_name_1", // Avocado Puree
     calories: 80,
     time: "12:30 PM",
     date: new Date(),
@@ -91,7 +91,7 @@ export const nutritionLogs: NutritionLog[] = [
   },
   {
     id: "2",
-    food: "Oatmeal with Berries",
+    food: "food_name_2", // Oatmeal with Berries
     calories: 250,
     time: "9:00 AM",
     date: new Date(),
@@ -99,7 +99,7 @@ export const nutritionLogs: NutritionLog[] = [
   },
   {
     id: "3",
-    food: "Sweet Potato Mash",
+    food: "food_name_3", // Sweet Potato Mash
     calories: 60,
     time: "6:00 PM",
     date: new Date(new Date().setDate(new Date().getDate() - 1)),
@@ -107,7 +107,7 @@ export const nutritionLogs: NutritionLog[] = [
   },
   {
     id: "4",
-    food: "Grilled Salmon & Asparagus",
+    food: "food_name_4", // Grilled Salmon & Asparagus
     calories: 450,
     time: "7:00 PM",
     date: new Date(new Date().setDate(new Date().getDate() - 1)),
@@ -118,28 +118,28 @@ export const nutritionLogs: NutritionLog[] = [
 export const vaccinations: Vaccination[] = [
   {
     id: "1",
-    name: "DTaP (Dose 3)",
+    name: "vaccine_name_1", // DTaP (Dose 3)
     date: new Date("2024-08-15T00:00:00"),
     status: "due",
     recipientId: "1",
   },
   {
     id: "2",
-    name: "Hib (Dose 3)",
+    name: "vaccine_name_2", // Hib (Dose 3)
     date: new Date("2024-08-15T00:00:00"),
     status: "due",
     recipientId: "1",
   },
   {
     id: "3",
-    name: "Influenza (Flu)",
+    name: "vaccine_name_3", // Influenza (Flu)
     date: new Date("2023-10-05T00:00:00"),
     status: "administered",
     recipientId: "2",
   },
     {
     id: "4",
-    name: "Pneumococcal",
+    name: "vaccine_name_4", // Pneumococcal
     date: new Date("2022-06-20T00:00:00"),
     status: "administered",
     recipientId: "2",

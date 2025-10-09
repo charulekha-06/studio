@@ -23,7 +23,7 @@ import { nutritionLogs } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 
 export default function NutritionPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
@@ -60,10 +60,10 @@ export default function NutritionPage() {
                     <TableCell className="font-medium">
                       {log.recipientId === "1" ? "Baby Leo" : "Grandma May"}
                     </TableCell>
-                    <TableCell>{log.food}</TableCell>
+                    <TableCell>{t(log.food)}</TableCell>
                     <TableCell>{log.calories}</TableCell>
                     <TableCell>
-                      {log.date.toLocaleDateString("en-US", {
+                      {log.date.toLocaleDateString(language, {
                         year: "numeric",
                         month: "long",
                         day: "numeric",

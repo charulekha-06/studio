@@ -87,5 +87,21 @@
   "header_profile": "പ്രൊഫൈൽ",
   "header_log_out": "ലോഗ് ഔട്ട്",
   "toast_error_title": "പിശക്",
-  "toast_error_description": "നിർദ്ദേശങ്ങൾ സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു."
+  "toast_error_description": "നിർദ്ദേശങ്ങൾ സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു.",
+  "appointment_title_1": "6 മാസത്തെ പരിശോധന",
+  "appointment_title_2": "കാർഡിയോളജി ഫോളോ-അപ്പ്",
+  "appointment_title_3": "4 മാസത്തെ പരിശോധന",
+  "appointment_title_4": "കണ്ണ് പരിശോധന",
+  "medication_name_1": "വിറ്റാമിൻ ഡി ഡ്രോപ്പുകൾ",
+  "medication_name_2": "ലിസിനോപ്രിൽ",
+  "medication_name_3": "മെറ്റ്ഫോർമിൻ",
+  "medication_name_4": "അറ്റോർവാസ്റ്റാറ്റിൻ",
+  "food_name_1": "അവക്കാഡോ പ്യൂരി",
+  "food_name_2": "ബെറികളോടുകൂടിയ ഓട്സ്",
+  "food_name_3": "മധുരക്കിഴങ്ങ് മാഷ്",
+  "food_name_4": "ഗ്രിൽ ചെയ്ത സാൽമണും ശതാവരിയും",
+  "vaccine_name_1": "ഡിടിഎപി (ഡോസ് 3)",
+  "vaccine_name_2": "ഹിബ് (ഡോസ് 3)",
+  "vaccine_name_3": "ഇൻഫ്ലുവൻസ (ഫ്ലൂ)",
+  "vaccine_name_4": "ന്യൂമോകോക്കൽ"
 }

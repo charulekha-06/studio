@@ -44,7 +44,7 @@ const nutritionChartData = [
 export default function Dashboard() {
   const searchParams = useSearchParams();
   const role = searchParams.get("role") || "infant";
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const recipient = careRecipients.find(r => r.type === role) as CareRecipient;
 
@@ -80,9 +80,9 @@ export default function Dashboard() {
                       <Calendar className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{apt.title}</p>
+                      <p className="font-medium">{t(apt.title)}</p>
                       <p className="text-sm text-muted-foreground">
-                        {apt.date.toLocaleDateString("en-US", {
+                        {apt.date.toLocaleDateString(language, {
                           weekday: "long",
                           month: "long",
                           day: "numeric",
@@ -115,7 +115,7 @@ export default function Dashboard() {
                       <Pill className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{med.name}</p>
+                      <p className="font-medium">{t(med.name)}</p>
                       <p className="text-sm text-muted-foreground">
                         {med.dosage} - {med.time}
                       </p>
@@ -144,7 +144,7 @@ export default function Dashboard() {
                       <Utensils className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{log.food}</p>
+                      <p className="font-medium">{t(log.food)}</p>
                       <p className="text-sm text-muted-foreground">
                         {log.calories} {t('calories')}
                       </p>

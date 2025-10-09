@@ -60,7 +60,7 @@ export default function MedicationsPage() {
                     <TableCell className="font-medium">
                       {med.recipientId === "1" ? "Baby Leo" : "Grandma May"}
                     </TableCell>
-                    <TableCell>{med.name}</TableCell>
+                    <TableCell>{t(med.name)}</TableCell>
                     <TableCell>{med.dosage}</TableCell>
                     <TableCell>{med.time}</TableCell>
                     <TableCell>{med.frequency}</TableCell>

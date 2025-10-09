@@ -87,5 +87,21 @@
   "header_profile": "ప్రొఫైల్",
   "header_log_out": "లాగ్ అవుట్",
   "toast_error_title": "లోపం",
-  "toast_error_description": "సూచనలను రూపొందించడంలో విఫలమైంది."
+  "toast_error_description": "సూచనలను రూపొందించడంలో విఫలమైంది.",
+  "appointment_title_1": "6 నెలల తనిఖీ",
+  "appointment_title_2": "కార్డియాలజీ ఫాలో-అప్",
+  "appointment_title_3": "4 నెలల తనిఖీ",
+  "appointment_title_4": "కంటి పరీక్ష",
+  "medication_name_1": "విటమిన్ డి చుక్కలు",
+  "medication_name_2": "లిసినోప్రిల్",
+  "medication_name_3": "మెట్‌ఫార్మిన్",
+  "medication_name_4": "అటోర్వాస్టాటిన్",
+  "food_name_1": "అవకాడో ప్యూరీ",
+  "food_name_2": "పండ్లతో ఓట్స్",
+  "food_name_3": "చిలగడదుంప గుజ్జు",
+  "food_name_4": "గ్రిల్ చేసిన సాల్మన్ & ఆస్పరాగస్",
+  "vaccine_name_1": "డిటిఎపి (డోస్ 3)",
+  "vaccine_name_2": "హిబ్ (డోస్ 3)",
+  "vaccine_name_3": "ఇన్‌ఫ్లుయెంజా (ఫ్లూ)",
+  "vaccine_name_4": "న్యూమోకోకల్"
 }

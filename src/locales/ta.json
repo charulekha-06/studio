@@ -87,5 +87,21 @@
   "header_profile": "சுயவிவரம்",
   "header_log_out": "வெளியேறு",
   "toast_error_title": "பிழை",
-  "toast_error_description": "பரிந்துரைகளை உருவாக்கத் தவறிவிட்டது."
+  "toast_error_description": "பரிந்துரைகளை உருவாக்கத் தவறிவிட்டது.",
+  "appointment_title_1": "6 மாத பரிசோதனை",
+  "appointment_title_2": "இருதயவியல் பின்தொடர்தல்",
+  "appointment_title_3": "4 மாத பரிசோதனை",
+  "appointment_title_4": "கண் பரிசோதனை",
+  "medication_name_1": "வைட்டமின் டி சொட்டுகள்",
+  "medication_name_2": "லிசினோபிரில்",
+  "medication_name_3": "மெட்ஃபோர்மின்",
+  "medication_name_4": "அடோர்வாஸ்டேடின்",
+  "food_name_1": "அவகேடோ கூழ்",
+  "food_name_2": "பழங்களுடன் ஓட்ஸ்",
+  "food_name_3": "சர்க்கரைவள்ளி கிழங்கு மசியல்",
+  "food_name_4": "வறுக்கப்பட்ட சால்மன் & शतावरी",
+  "vaccine_name_1": "டிடிஏபி (டோஸ் 3)",
+  "vaccine_name_2": "ஹிப் (டோஸ் 3)",
+  "vaccine_name_3": "இன்ஃப்ளூயன்ஸா (காய்ச்சல்)",
+  "vaccine_name_4": "நிமோகாக்கல்"
 }

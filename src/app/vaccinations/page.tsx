@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
 
 export default function VaccinationsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
@@ -61,9 +61,9 @@ export default function VaccinationsPage() {
                     <TableCell className="font-medium">
                       {vac.recipientId === "1" ? "Baby Leo" : "Grandma May"}
                     </TableCell>
-                    <TableCell>{vac.name}</TableCell>
+                    <TableCell>{t(vac.name)}</TableCell>
                     <TableCell>
-                      {vac.date.toLocaleDateString("en-US", {
+                      {vac.date.toLocaleDateString(language, {
                         year: "numeric",
                         month: "long",
                         day: "numeric",

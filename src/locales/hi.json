@@ -87,5 +87,21 @@
   "header_profile": "प्रोफ़ाइल",
   "header_log_out": "लॉग आउट",
   "toast_error_title": "त्रुटि",
-  "toast_error_description": "सुझाव उत्पन्न करने में विफल।"
+  "toast_error_description": "सुझाव उत्पन्न करने में विफल।",
+  "appointment_title_1": "6-महीने की जांच",
+  "appointment_title_2": "कार्डियोलॉजी फॉलो-अप",
+  "appointment_title_3": "4-महीने की जांच",
+  "appointment_title_4": "आँख की परीक्षा",
+  "medication_name_1": "विटामिन डी ड्रॉप्स",
+  "medication_name_2": "लिसिनोप्रिल",
+  "medication_name_3": "मेटफॉर्मिन",
+  "medication_name_4": "एटोरवास्टेटिन",
+  "food_name_1": "एवोकाडो प्यूरी",
+  "food_name_2": "जामुन के साथ दलिया",
+  "food_name_3": "शकरकंद मैश",
+  "food_name_4": "ग्रील्ड सामन और शतावरी",
+  "vaccine_name_1": "डीटीएपी (खुराक 3)",
+  "vaccine_name_2": "हिब (खुराक 3)",
+  "vaccine_name_3": "इन्फ्लुएंजा (फ्लू)",
+  "vaccine_name_4": "न्यूमोकोकल"
 }

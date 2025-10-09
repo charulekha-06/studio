@@ -39,3 +39,13 @@ export type Vaccination = {
   status: "administered" | "due";
   recipientId: string;
 };
+
+export type PreMadeRecipe = {
+  id: string;
+  titleKey: string;
+  descriptionKey: string;
+  ingredientsKeys: string[];
+  instructionsKeys: string[];
+  suitabilityKey: string;
+  patientType: "infant" | "senior";
+};

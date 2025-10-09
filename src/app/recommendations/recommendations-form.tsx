@@ -68,8 +68,8 @@ export function RecommendationsForm() {
     } else {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: response.error,
+        title: t('toast_error_title'),
+        description: t('toast_error_description'),
       });
     }
 

@@ -32,6 +32,6 @@ export async function generateSuggestions(
     return { success: true, data: result };
   } catch (error) {
     console.error(error);
-    return { success: false, error: "Failed to generate suggestions." };
+    return { success: false, error: "toast_error_description" };
   }
 }

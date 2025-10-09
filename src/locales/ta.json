@@ -85,5 +85,7 @@
   "sidebar_recommendations": "பரிந்துரைகள்",
   "header_care_giver": "பராமரிப்பாளர்",
   "header_profile": "சுயவிவரம்",
-  "header_log_out": "வெளியேறு"
+  "header_log_out": "வெளியேறு",
+  "toast_error_title": "பிழை",
+  "toast_error_description": "பரிந்துரைகளை உருவாக்கத் தவறிவிட்டது."
 }

@@ -85,5 +85,7 @@
   "sidebar_recommendations": "ശുപാർശകൾ",
   "header_care_giver": "പരിചാരകൻ",
   "header_profile": "പ്രൊഫൈൽ",
-  "header_log_out": "ലോഗ് ഔട്ട്"
+  "header_log_out": "ലോഗ് ഔട്ട്",
+  "toast_error_title": "പിശക്",
+  "toast_error_description": "നിർദ്ദേശങ്ങൾ സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു."
 }

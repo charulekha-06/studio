@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { LanguageProvider } from "@/context/language-context";
 
 export const metadata: Metadata = {
   title: "CareNest",
@@ -25,7 +26,9 @@ export default function RootLayout({
           "font-body antialiased h-full bg-background"
         )}
       >
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
         <Toaster />
       </body>
     </html>

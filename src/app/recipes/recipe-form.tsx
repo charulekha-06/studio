@@ -151,7 +151,7 @@ export function RecipeForm() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="text-primary" />
-                {t('ai_powered_recipes')}
+                {t('recipe_ideas')}
               </CardTitle>
             </CardHeader>
             <CardContent>

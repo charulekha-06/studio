@@ -41,9 +41,9 @@ const prompt = ai.definePrompt({
   name: 'recipeSuggestionsPrompt',
   input: {schema: RecipeSuggestionsInputSchema},
   output: {schema: RecipeSuggestionsOutputSchema},
-  prompt: `You are an expert culinary assistant who specializes in creating recipes for infants and seniors.
+  prompt: `You are an expert culinary assistant who specializes in creating popular, beloved, and easy-to-make recipes suitable for infants and seniors.
 
-  Based on the following ingredients and patient type, generate 2-3 simple and healthy recipe ideas. For each recipe, provide a title, a short description, a list of ingredients, step-by-step instructions, and a brief explanation of why it's suitable for the patient.
+  Based on the following ingredients and patient type, generate 2-3 simple, healthy, and appealing recipe ideas that are well-liked. For each recipe, provide a title, a short description, a list of ingredients, step-by-step instructions, and a brief explanation of why it's suitable for the patient.
 
   Patient Type: {{{patientType}}}
   Available Ingredients: {{{ingredients}}}

@@ -88,7 +88,9 @@
   "header_profile": "Profile",
   "header_log_out": "Log out",
   "toast_error_title": "Error",
-  "toast_error_description": "Failed to generate suggestions. Please try again.",
+  "toast_error_description": "An unexpected error occurred.",
+  "toast_recipe_error_description": "Failed to generate recipes. Please try again.",
+  "toast_recommendation_error_description": "Failed to generate suggestions. Please try again.",
   "toast_success_title": "Success!",
   "toast_success_description": "Suggestions generated successfully.",
   "appointment_title_1": "6-Month Checkup",
@@ -158,5 +160,14 @@
   "recipe_senior2_inst2": "Add the chicken and vegetables and cook for 15-20 minutes until the chicken is cooked through and vegetables are tender.",
   "recipe_senior2_inst3": "Stir in the cream or milk and heat through gently without boiling.",
   "recipe_senior2_inst4": "Serve warm. Ensure chicken pieces are small and soft enough for easy chewing.",
-  "recipe_senior2_suitability": "It's a balanced meal with protein and soft-cooked vegetables, making it easy to consume and digest for seniors with chewing difficulties."
+  "recipe_senior2_suitability": "It's a balanced meal with protein and soft-cooked vegetables, making it easy to consume and digest for seniors with chewing difficulties.",
+  "sidebar_sleep_management": "Sleep Schedule Management",
+  "sidebar_track_sleep_wake": "Track Sleep-Wake Cycles",
+  "sidebar_set_sleep_reminders": "Set Sleep Reminders",
+  "sidebar_feeding_management": "Feeding Schedule Management",
+  "sidebar_log_feeding": "Log Feeding Times",
+  "sidebar_set_feeding_intervals": "Set Feeding Intervals",
+  "care_tools": "Care Tools",
+  "sleep_management_description": "Monitor and manage your infant’s sleep patterns.",
+  "feeding_management_description": "Track and schedule your infant’s feeding times."
 }

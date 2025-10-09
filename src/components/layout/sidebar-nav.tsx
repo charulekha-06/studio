@@ -9,6 +9,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -18,6 +20,10 @@ import {
   Sparkles,
   ShieldHalf,
   CookingPot,
+  Bed,
+  Clock,
+  Timer,
+  Baby,
 } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "../icons/logo";
@@ -36,6 +42,19 @@ export function SidebarNav() {
       label: t('sidebar_dashboard'),
     },
     {
+      href: `/recommendations?role=${role}`,
+      icon: Sparkles,
+      label: t('sidebar_recommendations'),
+    },
+    {
+      href: `/recipes?role=${role}`,
+      icon: CookingPot,
+      label: t('sidebar_recipes'),
+    },
+  ];
+
+  const carePages = [
+     {
       href: `/nutrition?role=${role}`,
       icon: Utensils,
       label: t('sidebar_nutrition'),
@@ -55,18 +74,20 @@ export function SidebarNav() {
       icon: ShieldHalf,
       label: t('sidebar_vaccinations'),
     },
-    {
-      href: `/recommendations?role=${role}`,
-      icon: Sparkles,
-      label: t('sidebar_recommendations'),
-    },
-    {
-      href: `/recipes?role=${role}`,
-      icon: CookingPot,
-      label: t('sidebar_recipes'),
-    },
   ];
 
+  const sleepMenuItems = [
+    { href: '/sleep?role=' + role + '&page=cycles', icon: Clock, label: t('sidebar_track_sleep_wake') },
+    { href: '/sleep?role=' + role + '&page=reminders', icon: Timer, label: t('sidebar_set_sleep_reminders') },
+  ];
+
+  const feedingMenuItems = [
+    { href: '/feeding?role=' + role + '&page=log', icon: Utensils, label: t('sidebar_log_feeding') },
+    { href: '/feeding?role='
+ + role + '&page=intervals', icon: Timer, label: t('sidebar_set_feeding_intervals') },
+  ];
+
+  const isActive = (href: string) => pathname === href.split('?')[0];
 
   return (
     <>
@@ -84,7 +105,7 @@ export function SidebarNav() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href.split('?')[0]}
+                isActive={isActive(item.href)}
                 tooltip={item.label}
               >
                 <Link href={item.href}>
@@ -95,6 +116,59 @@ export function SidebarNav() {
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
+        
+        <SidebarGroup>
+          <SidebarGroupLabel>{t('sidebar_sleep_management')}</SidebarGroupLabel>
+          <SidebarMenu>
+            {sleepMenuItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+        
+        <SidebarGroup>
+          <SidebarGroupLabel>{t('sidebar_feeding_management')}</SidebarGroupLabel>
+          <SidebarMenu>
+            {feedingMenuItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>{t('care_tools')}</SidebarGroupLabel>
+          <SidebarMenu>
+            {carePages.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive(item.href)}
+                  tooltip={item.label}
+                >
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+
       </SidebarContent>
       <SidebarFooter>
       </SidebarFooter>

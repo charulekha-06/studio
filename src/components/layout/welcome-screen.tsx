@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Baby, PersonStanding } from 'lucide-react';
@@ -5,36 +6,16 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
 import { useLanguage } from '@/context/language-context';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { languages } from '@/locales/languages';
 
 interface WelcomeScreenProps {
   onSelectRole: (role: 'infant' | 'senior') => void;
 }
 
 export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
-  const { t, setLanguage, language } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center p-4 bg-gray-50">
-       <div className="absolute top-4 right-4">
-        <Select onValueChange={setLanguage} value={language}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Language" />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(languages).map(([key, value]) => (
-               <SelectItem key={key} value={key}>{value.name}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
       <div className="text-center mb-12 animate-slide-up-fade-in">
         <Logo className="h-20 w-20 mx-auto text-primary" />
         <h1 className="mt-4 text-5xl font-headline text-gray-800">{t('welcome_title')}</h1>

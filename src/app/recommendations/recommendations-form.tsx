@@ -30,13 +30,31 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { generateSuggestions, recommendationsSchema } from "./actions";
+import { generateSuggestions } from "./actions";
 import { useState } from "react";
 import { PersonalizedCareSuggestionsOutput } from "@/ai/flows/personalized-care-suggestions";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
+
+export const recommendationsSchema = z.object({
+  patientType: z.enum(["infant", "senior"]),
+  nutritionData: z.string().min(10, "Please provide more details on nutrition."),
+  medicationData: z
+    .string()
+    .min(10, "Please provide more details on medications."),
+  appointmentData: z
+    .string()
+    .min(10, "Please provide more details on appointments."),
+  vaccinationData: z
+    .string()
+    .min(10, "Please provide more details on vaccinations."),
+  carePlanGoals: z
+    .string()
+    .min(10, "Please describe the care plan goals in more detail."),
+});
+
 
 export function RecommendationsForm() {
   const [result, setResult] =
@@ -69,7 +87,7 @@ export function RecommendationsForm() {
       toast({
         variant: "destructive",
         title: t('toast_error_title'),
-        description: t('toast_error_description'),
+        description: t(response.error || 'toast_error_description'),
       });
     }
 

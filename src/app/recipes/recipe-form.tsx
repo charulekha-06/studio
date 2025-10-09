@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { generateRecipes, recipeSchema } from "./actions";
+import { generateRecipes } from "./actions";
 import { useState } from "react";
 import { RecipeSuggestionsOutput } from "@/ai/flows/recipe-suggestions";
 import { CookingPot, Loader2, Sparkles, Wand2 } from "lucide-react";
@@ -39,6 +39,11 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useSearchParams } from "next/navigation";
+
+export const recipeSchema = z.object({
+  patientType: z.enum(["infant", "senior"]),
+  ingredients: z.string().min(3, "Please provide some ingredients."),
+});
 
 export function RecipeForm() {
   const [result, setResult] = useState<RecipeSuggestionsOutput | null>(null);

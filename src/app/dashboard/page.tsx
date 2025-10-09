@@ -164,7 +164,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+       <div className="grid grid-cols-1">
         <Card>
           <CardHeader>
             <CardTitle>{t('weekly_nutrition')}</CardTitle>
@@ -190,23 +190,6 @@ export default function Dashboard() {
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
-          </CardContent>
-        </Card>
-        <Card className="flex flex-col">
-          <CardHeader>
-             <div className="flex items-center gap-2">
-              <CookingPot className="h-6 w-6 text-primary" />
-              <CardTitle>{t('try_new_recipes')}</CardTitle>
-            </div>
-            <CardDescription>
-              {t('try_new_recipes_description')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
-            <p className="mb-4 text-muted-foreground">{t('discover_recipes_prompt')}</p>
-            <Button asChild>
-              <Link href={`/recipes?role=${role}`}>{t('find_recipes')}</Link>
-            </Button>
           </CardContent>
         </Card>
       </div>

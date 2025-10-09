@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,8 +13,10 @@ import {
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { LogOut, User } from "lucide-react";
 import { Button } from "../ui/button";
+import { useLanguage } from "@/context/language-context";
 
 export function Header() {
+  const { t } = useLanguage();
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
       <SidebarTrigger className="md:hidden" />
@@ -33,7 +36,7 @@ export function Header() {
         <DropdownMenuContent className="w-56" align="end" forceMount>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">Care Giver</p>
+              <p className="text-sm font-medium leading-none">{t('header_care_giver')}</p>
               <p className="text-xs leading-none text-muted-foreground">
                 care.giver@example.com
               </p>
@@ -42,12 +45,12 @@ export function Header() {
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <User className="mr-2 h-4 w-4" />
-            <span>Profile</span>
+            <span>{t('header_profile')}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <LogOut className="mr-2 h-4 w-4" />
-            <span>Log out</span>
+            <span>{t('header_log_out')}</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

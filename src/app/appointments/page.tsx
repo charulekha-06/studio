@@ -1,3 +1,4 @@
+
 "use client";
 import { PageHeader } from "@/components/layout/page-header";
 import { AppShell } from "@/components/layout/app-shell";
@@ -21,36 +22,38 @@ import {
 import { appointments } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 export default function AppointmentsPage() {
+  const { t } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
-          title="Appointments"
-          description="Manage and track all medical appointments."
+          title={t('appointments_title')}
+          description={t('appointments_description')}
         >
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Schedule New
+            {t('schedule_new')}
           </Button>
         </PageHeader>
         <Card>
           <CardHeader>
-            <CardTitle>Appointment List</CardTitle>
+            <CardTitle>{t('appointment_list')}</CardTitle>
             <CardDescription>
-              A log of all upcoming and past appointments.
+              {t('appointment_list_description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Recipient</TableHead>
-                  <TableHead>Appointment</TableHead>
-                  <TableHead>Doctor</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>{t('recipient')}</TableHead>
+                  <TableHead>{t('appointment')}</TableHead>
+                  <TableHead>{t('doctor')}</TableHead>
+                  <TableHead>{t('date')}</TableHead>
+                  <TableHead>{t('status')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
@@ -19,42 +20,44 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "../icons/logo";
+import { useLanguage } from "@/context/language-context";
 
 export function SidebarNav() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const role = searchParams.get('role');
+  const { t } = useLanguage();
 
   const menuItems = [
     {
       href: `/dashboard?role=${role}`,
       icon: LayoutDashboard,
-      label: "Dashboard",
+      label: t('sidebar_dashboard'),
     },
     {
       href: `/nutrition?role=${role}`,
       icon: Utensils,
-      label: "Nutrition",
+      label: t('sidebar_nutrition'),
     },
     {
       href: `/medications?role=${role}`,
       icon: Pill,
-      label: "Medications",
+      label: t('sidebar_medications'),
     },
     {
       href: `/appointments?role=${role}`,
       icon: Calendar,
-      label: "Appointments",
+      label: t('sidebar_appointments'),
     },
     {
       href: `/vaccinations?role=${role}`,
       icon: ShieldHalf,
-      label: "Vaccinations",
+      label: t('sidebar_vaccinations'),
     },
     {
       href: `/recommendations?role=${role}`,
       icon: Sparkles,
-      label: "Recommendations",
+      label: t('sidebar_recommendations'),
     },
   ];
 

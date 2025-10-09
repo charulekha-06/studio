@@ -6,7 +6,6 @@ import { languages } from '@/locales/languages';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
-import { cn } from '@/lib/utils';
 
 interface LanguageSelectionScreenProps {
   onLanguageSelected: () => void;
@@ -25,9 +24,9 @@ export function LanguageSelectionScreen({ onLanguageSelected }: LanguageSelectio
         <Card className="shadow-2xl">
           <CardHeader className="text-center">
             <Logo className="h-16 w-16 mx-auto text-primary" />
-            <CardTitle className="text-3xl font-headline mt-4">Welcome to CareNest</CardTitle>
-            <CardDescription className="text-lg mt-2">Please select your language</CardDescription>
-            <CardDescription className="text-md text-gray-500">(कृपया अपनी भाषा चुनें)</CardDescription>
+            <CardTitle className="text-3xl font-headline mt-4">{t('welcome_title')}</CardTitle>
+            <CardDescription className="text-lg mt-2">{t('select_language_title')}</CardDescription>
+            <CardDescription className="text-md text-gray-500">{t('select_language_subtitle')}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center space-y-3 px-6 pb-6">
             <div className="grid grid-cols-2 gap-3 w-full">
@@ -44,7 +43,7 @@ export function LanguageSelectionScreen({ onLanguageSelected }: LanguageSelectio
               ))}
             </div>
             <Button onClick={onLanguageSelected} size="lg" className="w-full text-lg mt-4">
-              Continue
+              {t('continue')}
             </Button>
           </CardContent>
         </Card>

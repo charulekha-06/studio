@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -35,12 +36,14 @@ import { PersonalizedCareSuggestionsOutput } from "@/ai/flows/personalized-care-
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useLanguage } from "@/context/language-context";
 
 export function RecommendationsForm() {
   const [result, setResult] =
     useState<PersonalizedCareSuggestionsOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof recommendationsSchema>>({
     resolver: zodResolver(recommendationsSchema),
@@ -79,9 +82,9 @@ export function RecommendationsForm() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>
             <CardHeader>
-              <CardTitle>Care Details</CardTitle>
+              <CardTitle>{t('care_details')}</CardTitle>
               <CardDescription>
-                Fill in the details below to receive personalized suggestions.
+                {t('care_details_description')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -90,19 +93,19 @@ export function RecommendationsForm() {
                 name="patientType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Patient Type</FormLabel>
+                    <FormLabel>{t('patient_type')}</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select patient type" />
+                          <SelectValue placeholder={t('select_patient_type')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="infant">Infant</SelectItem>
-                        <SelectItem value="senior">Senior</SelectItem>
+                        <SelectItem value="infant">{t('infant')}</SelectItem>
+                        <SelectItem value="senior">{t('senior')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -114,10 +117,10 @@ export function RecommendationsForm() {
                 name="nutritionData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nutrition Data</FormLabel>
+                    <FormLabel>{t('nutrition_data')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Logged food intake, dietary restrictions..."
+                        placeholder={t('nutrition_data_placeholder')}
                         rows={3}
                         {...field}
                       />
@@ -131,10 +134,10 @@ export function RecommendationsForm() {
                 name="medicationData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Medication Data</FormLabel>
+                    <FormLabel>{t('medication_data')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Logged medications, dosage, timing..."
+                        placeholder={t('medication_data_placeholder')}
                         rows={3}
                         {...field}
                       />
@@ -148,10 +151,10 @@ export function RecommendationsForm() {
                 name="appointmentData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Appointment Data</FormLabel>
+                    <FormLabel>{t('appointment_data')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Upcoming appointments, doctor's notes..."
+                        placeholder={t('appointment_data_placeholder')}
                         rows={3}
                         {...field}
                       />
@@ -165,10 +168,10 @@ export function RecommendationsForm() {
                 name="vaccinationData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Vaccination Data</FormLabel>
+                    <FormLabel>{t('vaccination_data')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Vaccination history, upcoming shots..."
+                        placeholder={t('vaccination_data_placeholder')}
                         rows={3}
                         {...field}
                       />
@@ -182,10 +185,10 @@ export function RecommendationsForm() {
                 name="carePlanGoals"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Care Plan Goals</FormLabel>
+                    <FormLabel>{t('care_plan_goals')}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Improve mobility, manage blood sugar..."
+                        placeholder={t('care_plan_goals_placeholder')}
                         rows={3}
                         {...field}
                       />
@@ -202,7 +205,7 @@ export function RecommendationsForm() {
                 ) : (
                   <Wand2 className="mr-2 h-4 w-4" />
                 )}
-                Generate Suggestions
+                {t('generate_suggestions')}
               </Button>
             </CardFooter>
           </Card>
@@ -214,7 +217,7 @@ export function RecommendationsForm() {
             <div className="text-center">
               <Loader2 className="mx-auto h-12 w-12 animate-spin text-muted-foreground" />
               <p className="mt-4 text-muted-foreground">
-                Generating recommendations...
+                {t('generating_recommendations')}
               </p>
             </div>
           </div>
@@ -224,12 +227,12 @@ export function RecommendationsForm() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="text-primary" />
-                AI-Powered Suggestions
+                {t('ai_powered_suggestions')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <Alert>
-                <AlertTitle className="font-headline">Suggestions</AlertTitle>
+                <AlertTitle className="font-headline">{t('suggestions')}</AlertTitle>
                 <AlertDescription>
                   <ul className="mt-2 list-disc space-y-2 pl-5">
                     {result.suggestions.map((suggestion, index) => (
@@ -239,7 +242,7 @@ export function RecommendationsForm() {
                 </AlertDescription>
               </Alert>
               <Alert>
-                <AlertTitle className="font-headline">Rationale</AlertTitle>
+                <AlertTitle className="font-headline">{t('rationale')}</AlertTitle>
                 <AlertDescription className="mt-2">
                   {result.rationale}
                 </AlertDescription>
@@ -252,7 +255,7 @@ export function RecommendationsForm() {
               <div className="text-center text-muted-foreground">
                 <Sparkles className="mx-auto h-12 w-12 " />
                 <p className="mt-4">
-                  Your personalized suggestions will appear here.
+                  {t('your_personalized_suggestions')}
                 </p>
               </div>
             </div>

@@ -1,3 +1,4 @@
+
 "use client";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
@@ -18,38 +19,40 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useLanguage } from "@/context/language-context";
 import { vaccinations } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
 
 export default function VaccinationsPage() {
+  const { t } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
-          title="Vaccinations"
-          description="Log and track vaccination records."
+          title={t('vaccinations_title')}
+          description={t('vaccinations_description')}
         >
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Add Record
+            {t('add_record')}
           </Button>
         </PageHeader>
         <Card>
           <CardHeader>
-            <CardTitle>Vaccination History</CardTitle>
+            <CardTitle>{t('vaccination_history')}</CardTitle>
             <CardDescription>
-              A log of all administered and upcoming vaccinations.
+              {t('vaccination_history_description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Recipient</TableHead>
-                  <TableHead>Vaccine</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>{t('recipient')}</TableHead>
+                  <TableHead>{t('vaccine')}</TableHead>
+                  <TableHead>{t('date')}</TableHead>
+                  <TableHead>{t('status')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -1,3 +1,4 @@
+
 "use client";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
@@ -17,38 +18,40 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useLanguage } from "@/context/language-context";
 import { medications } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 
 export default function MedicationsPage() {
+  const { t } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
-          title="Medications"
-          description="Track and manage medication schedules."
+          title={t('medications_title')}
+          description={t('medications_description')}
         >
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Add Medication
+            {t('add_medication')}
           </Button>
         </PageHeader>
         <Card>
           <CardHeader>
-            <CardTitle>Medication Schedule</CardTitle>
+            <CardTitle>{t('medication_schedule')}</CardTitle>
             <CardDescription>
-              A list of all medications and their schedules.
+              {t('medication_schedule_description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Recipient</TableHead>
-                  <TableHead>Medication</TableHead>
-                  <TableHead>Dosage</TableHead>
-                  <TableHead>Time</TableHead>
-                  <TableHead>Frequency</TableHead>
+                  <TableHead>{t('recipient')}</TableHead>
+                  <TableHead>{t('medication')}</TableHead>
+                  <TableHead>{t('dosage')}</TableHead>
+                  <TableHead>{t('time')}</TableHead>
+                  <TableHead>{t('frequency')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

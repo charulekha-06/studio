@@ -1,3 +1,4 @@
+
 "use client";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
@@ -17,38 +18,40 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useLanguage } from "@/context/language-context";
 import { nutritionLogs } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 
 export default function NutritionPage() {
+  const { t } = useLanguage();
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
-          title="Nutrition"
-          description="Log and monitor food intake and dietary schedules."
+          title={t('nutrition_title')}
+          description={t('nutrition_description')}
         >
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Add Entry
+            {t('add_entry')}
           </Button>
         </PageHeader>
         <Card>
           <CardHeader>
-            <CardTitle>Nutrition Log</CardTitle>
+            <CardTitle>{t('nutrition_log')}</CardTitle>
             <CardDescription>
-              A history of all logged meals and food intake.
+              {t('nutrition_log_description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Recipient</TableHead>
-                  <TableHead>Food</TableHead>
-                  <TableHead>Calories</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Time</TableHead>
+                  <TableHead>{t('recipient')}</TableHead>
+                  <TableHead>{t('food')}</TableHead>
+                  <TableHead>{t('calories')}</TableHead>
+                  <TableHead>{t('date')}</TableHead>
+                  <TableHead>{t('time')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

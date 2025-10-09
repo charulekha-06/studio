@@ -1,3 +1,4 @@
+
 "use client";
 
 import { AppShell } from "@/components/layout/app-shell";
@@ -27,6 +28,7 @@ import { appointments, medications, nutritionLogs, careRecipients } from "@/lib/
 import { PageHeader } from "@/components/layout/page-header";
 import { useSearchParams } from "next/navigation";
 import { CareRecipient } from "@/lib/types";
+import { useLanguage } from "@/context/language-context";
 
 const nutritionChartData = [
   { date: "Mon", calories: 2200 },
@@ -37,16 +39,12 @@ const nutritionChartData = [
   { date: "Sat", calories: 2350 },
   { date: "Sun", calories: 2450 },
 ];
-const chartConfig = {
-  calories: {
-    label: "Calories",
-    color: "hsl(var(--primary))",
-  },
-};
+
 
 export default function Dashboard() {
   const searchParams = useSearchParams();
   const role = searchParams.get("role") || "infant";
+  const { t } = useLanguage();
 
   const recipient = careRecipients.find(r => r.type === role) as CareRecipient;
 
@@ -56,13 +54,20 @@ export default function Dashboard() {
   const todaysMedications = medications.filter(m => m.recipientId === recipient.id).slice(0, 3);
   const recentNutrition = nutritionLogs.filter(n => n.recipientId === recipient.id).slice(0, 3);
 
+  const chartConfig = {
+    calories: {
+      label: t('calories'),
+      color: "hsl(var(--primary))",
+    },
+  };
+
   const renderCareContent = () => (
     <div className="grid gap-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">
-              Upcoming Appointments
+              {t('upcoming_appointments')}
             </CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -89,7 +94,7 @@ export default function Dashboard() {
               </ul>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No upcoming appointments.
+                {t('no_upcoming_appointments')}
               </p>
             )}
           </CardContent>
@@ -97,7 +102,7 @@ export default function Dashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">
-              Today's Medications
+              {t('todays_medications')}
             </CardTitle>
             <Pill className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -120,14 +125,14 @@ export default function Dashboard() {
               </ul>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No medications for today.
+                {t('no_todays_medications')}
               </p>
             )}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Recent Activity</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('recent_activity')}</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -141,7 +146,7 @@ export default function Dashboard() {
                     <div>
                       <p className="font-medium">{log.food}</p>
                       <p className="text-sm text-muted-foreground">
-                        {log.calories} calories
+                        {log.calories} {t('calories')}
                       </p>
                     </div>
                   </li>
@@ -149,7 +154,7 @@ export default function Dashboard() {
               </ul>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No recent activity.
+                {t('no_recent_activity')}
               </p>
             )}
           </CardContent>
@@ -158,9 +163,9 @@ export default function Dashboard() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Weekly Nutrition</CardTitle>
+          <CardTitle>{t('weekly_nutrition')}</CardTitle>
           <CardDescription>
-            A summary of caloric intake over the last 7 days.
+            {t('weekly_nutrition_description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -188,7 +193,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <PageHeader title={`Dashboard for ${recipient.name}`} description="A unified view of all care activities." />
+      <PageHeader title={t('dashboard_title').replace('{recipientName}', recipient.name)} description={t('dashboard_description')} />
       {renderCareContent()}
     </AppShell>
   );

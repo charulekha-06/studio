@@ -6,6 +6,7 @@ import {
   Activity,
   Baby,
   Calendar,
+  CookingPot,
   Pill,
   PersonStanding,
   Utensils,
@@ -29,6 +30,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { useSearchParams } from "next/navigation";
 import { CareRecipient } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const nutritionChartData = [
   { date: "Mon", calories: 2200 },
@@ -50,9 +53,9 @@ export default function Dashboard() {
 
   const upcomingAppointments = appointments
     .filter((a) => a.recipientId === recipient.id && a.date > new Date())
-    .slice(0, 3);
-  const todaysMedications = medications.filter(m => m.recipientId === recipient.id).slice(0, 3);
-  const recentNutrition = nutritionLogs.filter(n => n.recipientId === recipient.id).slice(0, 3);
+    .slice(0, 2);
+  const todaysMedications = medications.filter(m => m.recipientId === recipient.id).slice(0, 2);
+  const recentNutrition = nutritionLogs.filter(n => n.recipientId === recipient.id).slice(0, 1);
 
   const chartConfig = {
     calories: {
@@ -161,33 +164,52 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('weekly_nutrition')}</CardTitle>
-          <CardDescription>
-            {t('weekly_nutrition_description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ChartContainer config={chartConfig} className="h-[200px] w-full">
-            <ResponsiveContainer>
-              <BarChart data={nutritionChartData} margin={{ top: 20 }}>
-                <XAxis dataKey="date" tickLine={false} axisLine={false} />
-                <YAxis hide />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="dot" />}
-                />
-                <Bar
-                  dataKey="calories"
-                  fill="var(--color-calories)"
-                  radius={8}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartContainer>
-        </CardContent>
-      </Card>
+       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('weekly_nutrition')}</CardTitle>
+            <CardDescription>
+              {t('weekly_nutrition_description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ChartContainer config={chartConfig} className="h-[200px] w-full">
+              <ResponsiveContainer>
+                <BarChart data={nutritionChartData} margin={{ top: 20 }}>
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} />
+                  <YAxis hide />
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent indicator="dot" />}
+                  />
+                  <Bar
+                    dataKey="calories"
+                    fill="var(--color-calories)"
+                    radius={8}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+        <Card className="flex flex-col">
+          <CardHeader>
+             <div className="flex items-center gap-2">
+              <CookingPot className="h-6 w-6 text-primary" />
+              <CardTitle>{t('try_new_recipes')}</CardTitle>
+            </div>
+            <CardDescription>
+              {t('try_new_recipes_description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
+            <p className="mb-4 text-muted-foreground">{t('discover_recipes_prompt')}</p>
+            <Button asChild>
+              <Link href={`/recipes?role=${role}`}>{t('find_recipes')}</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 

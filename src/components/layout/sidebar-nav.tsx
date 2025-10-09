@@ -17,6 +17,7 @@ import {
   Calendar,
   Sparkles,
   ShieldHalf,
+  CookingPot,
 } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "../icons/logo";
@@ -58,6 +59,11 @@ export function SidebarNav() {
       href: `/recommendations?role=${role}`,
       icon: Sparkles,
       label: t('sidebar_recommendations'),
+    },
+    {
+      href: `/recipes?role=${role}`,
+      icon: CookingPot,
+      label: t('sidebar_recipes'),
     },
   ];
 

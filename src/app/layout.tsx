@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { LanguageProvider } from "@/context/language-context";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
   title: "CareNest",
@@ -26,9 +27,11 @@ export default function RootLayout({
           "font-body antialiased h-full bg-background"
         )}
       >
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <FirebaseClientProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>

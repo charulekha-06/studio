@@ -6,6 +6,7 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
 import { useLanguage } from '@/context/language-context';
+import { useAuth, initiateAnonymousSignIn } from '@/firebase';
 
 interface WelcomeScreenProps {
   onSelectRole: (role: 'infant' | 'senior') => void;
@@ -13,6 +14,12 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
   const { t } = useLanguage();
+  const auth = useAuth();
+
+  const handleRoleSelection = (role: 'infant' | 'senior') => {
+    initiateAnonymousSignIn(auth);
+    onSelectRole(role);
+  };
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center p-4 bg-gray-50">
@@ -26,7 +33,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.2s' }}
-          onClick={() => onSelectRole('infant')}
+          onClick={() => handleRoleSelection('infant')}
         >
           <CardHeader>
             <Baby className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
@@ -43,7 +50,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.4s' }}
-          onClick={() => onSelectRole('senior')}
+          onClick={() => handleRoleSelection('senior')}
         >
           <CardHeader>
             <PersonStanding className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />

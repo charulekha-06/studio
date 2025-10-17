@@ -35,7 +35,7 @@ export default function Home() {
     }, 2000); // Splash screen duration
 
     return () => clearTimeout(timer);
-  }, [isUserLoading, user, router]);
+  }, [isUserLoading, user]);
 
   const handleLanguageSelected = () => {
     setStep("role");

@@ -4,11 +4,8 @@
 import { AppShell } from "@/components/layout/app-shell";
 import {
   Activity,
-  Baby,
   Calendar,
-  CookingPot,
   Pill,
-  PersonStanding,
   Utensils,
 } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
@@ -29,11 +26,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { useSearchParams } from "next/navigation";
 import { CareRecipient, Appointment, Medication, NutritionLog } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, where, limit, orderBy } from "firebase/firestore";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const nutritionChartData = [
   { date: "Mon", calories: 2200 },
@@ -57,10 +52,10 @@ export default function Dashboard() {
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), where('type', '==', role), limit(1));
-  }, [firestore, user, role]);
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
+  }, [firestore, user]);
 
-  const { data: careRecipientsData } = useCollection<CareRecipient>(careRecipientsQuery);
+  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
   useEffect(() => {
     if (careRecipientsData && careRecipientsData.length > 0) {
@@ -239,7 +234,7 @@ export default function Dashboard() {
     </div>
   );
   
-  if (!recipient) {
+  if (isLoadingRecipients || !recipient) {
     return <AppShell><div>Loading...</div></AppShell>;
   }
 

@@ -175,5 +175,16 @@
   "email": "ईमेल",
   "password": "पासवर्ड",
   "sign_in": "साइन इन करें",
-  "sign_up": "साइन अप करें"
+  "sign_up": "साइन अप करें",
+  "nap_scheduler_title": "झपकी शेड्यूलर",
+  "nap_scheduler_description": "अपने शिशु की झपकी को उनके जैविक नींद पैटर्न के आधार पर योजना बनाएं।",
+  "infant_birth_date": "शिशु की जन्म तिथि",
+  "last_wake_time": "अंतिम जागने का समय",
+  "calculate_nap_schedule": "झपकी शेड्यूल की गणना करें",
+  "nap_recommendation_title": "झपकी की सिफारिश",
+  "ideal_wake_window": "आदर्श जागने की खिड़की",
+  "recommended_nap_time": "अनुशंसित झपकी का समय",
+  "set_prep_alarm": "तैयारी अलार्म",
+  "set_nap_alarm": "झपकी अलार्म",
+  "set_wake_alarm": "जागने का अलार्म"
 }

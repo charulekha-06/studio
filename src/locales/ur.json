@@ -175,5 +175,16 @@
   "email": "ای میل",
   "password": "پاس ورڈ",
   "sign_in": "سائن ان کریں",
-  "sign_up": "سائن اپ کریں"
+  "sign_up": "سائن اپ کریں",
+  "nap_scheduler_title": "جھپکی کا شیڈولر",
+  "nap_scheduler_description": "اپنے بچے کی جھپکیوں کو ان کی حیاتیاتی نیند کے نمونوں کی بنیاد پر منصوبہ بنائیں۔",
+  "infant_birth_date": "بچے کی تاریخ پیدائش",
+  "last_wake_time": "آخری جاگنے کا وقت",
+  "calculate_nap_schedule": "جھپکی کا شیڈول شمار کریں",
+  "nap_recommendation_title": "جھپکی کی سفارش",
+  "ideal_wake_window": "مثالی جاگنے کی کھڑکی",
+  "recommended_nap_time": "تجویز کردہ جھپکی کا وقت",
+  "set_prep_alarm": "تیاری کا الارم",
+  "set_nap_alarm": "جھپکی کا الارم",
+  "set_wake_alarm": "جاگنے کا الارم"
 }

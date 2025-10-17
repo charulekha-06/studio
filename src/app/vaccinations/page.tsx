@@ -24,7 +24,7 @@ import { Vaccination, CareRecipient } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
-import { collection, query, where, limit } from "firebase/firestore";
+import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -40,10 +40,10 @@ export default function VaccinationsPage() {
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), where('type', '==', role), limit(1));
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
   }, [firestore, user, role]);
 
-  const { data: careRecipientsData } = useCollection<CareRecipient>(careRecipientsQuery);
+  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
   useEffect(() => {
     if (careRecipientsData && careRecipientsData.length > 0) {
@@ -57,6 +57,10 @@ export default function VaccinationsPage() {
   }, [firestore, user, recipient]);
   
   const { data: vaccinations, isLoading } = useCollection<Vaccination>(vaccinationsQuery);
+
+  if (isLoadingRecipients || !recipient) {
+    return <AppShell><div>Loading...</div></AppShell>;
+  }
 
   return (
     <AppShell>

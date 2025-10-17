@@ -169,5 +169,11 @@
   "sidebar_set_feeding_intervals": "Set Feeding Intervals",
   "care_tools": "Care Tools",
   "sleep_management_description": "Monitor and manage your infant’s sleep patterns.",
-  "feeding_management_description": "Track and schedule your infant’s feeding times."
+  "feeding_management_description": "Track and schedule your infant’s feeding times.",
+  "login_title": "Sign In to CareNest",
+  "login_subtitle": "Enter your details to access your dashboard.",
+  "email": "Email",
+  "password": "Password",
+  "sign_in": "Sign In",
+  "sign_up": "Sign Up"
 }

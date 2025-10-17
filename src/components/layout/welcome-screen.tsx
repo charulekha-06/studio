@@ -6,7 +6,6 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
 import { useLanguage } from '@/context/language-context';
-import { useAuth, initiateAnonymousSignIn } from '@/firebase';
 
 interface WelcomeScreenProps {
   onSelectRole: (role: 'infant' | 'senior') => void;
@@ -14,10 +13,8 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
   const { t } = useLanguage();
-  const auth = useAuth();
 
   const handleRoleSelection = (role: 'infant' | 'senior') => {
-    initiateAnonymousSignIn(auth);
     onSelectRole(role);
   };
 

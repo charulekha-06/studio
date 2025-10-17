@@ -44,7 +44,7 @@ export default function Home() {
   };
 
   const handleSelectRole = (selectedRole: "infant" | "senior") => {
-    setRole(selectedRole);
+    router.push(`/login?role=${selectedRole}`);
   };
   
   if (isUserLoading || step === "splash") {
@@ -58,11 +58,6 @@ export default function Home() {
     if (step === "role") {
       return <WelcomeScreen onSelectRole={handleSelectRole} />;
     }
-  }
-
-  // If user is logged in but role not set, or other edge cases
-  if(user && !role) {
-     return <WelcomeScreen onSelectRole={handleSelectRole} />;
   }
 
   return <Loading />;

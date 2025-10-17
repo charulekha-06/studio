@@ -56,7 +56,7 @@
         "dateOfBirth": {
           "type": "string",
           "description": "Date of birth of the care recipient.",
-          "format": "date-time"
+          "format": "date"
         },
         "caregiverId": {
           "type": "string",
@@ -231,12 +231,12 @@
         "dateAdministered": {
           "type": "string",
           "description": "Date when the vaccination was administered.",
-          "format": "date-time"
+          "format": "date"
         },
         "nextDueDate": {
           "type": "string",
           "description": "Date when the next dose of the vaccination is due.",
-          "format": "date-time"
+          "format": "date"
         },
         "notes": {
           "type": "string",

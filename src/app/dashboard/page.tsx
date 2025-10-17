@@ -25,13 +25,15 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { appointments, medications, nutritionLogs, careRecipients } from "@/lib/data";
 import { PageHeader } from "@/components/layout/page-header";
 import { useSearchParams } from "next/navigation";
-import { CareRecipient } from "@/lib/types";
+import { CareRecipient, Appointment, Medication, NutritionLog } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit, orderBy } from "firebase/firestore";
+import { useEffect, useMemo, useState } from "react";
 
 const nutritionChartData = [
   { date: "Mon", calories: 2200 },
@@ -48,14 +50,55 @@ export default function Dashboard() {
   const searchParams = useSearchParams();
   const role = searchParams.get("role") || "infant";
   const { t, language } = useLanguage();
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  const recipient = careRecipients.find(r => r.type === role) as CareRecipient;
+  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
-  const upcomingAppointments = appointments
-    .filter((a) => a.recipientId === recipient.id && a.date > new Date())
-    .slice(0, 2);
-  const todaysMedications = medications.filter(m => m.recipientId === recipient.id).slice(0, 2);
-  const recentNutrition = nutritionLogs.filter(n => n.recipientId === recipient.id).slice(0, 1);
+  const careRecipientsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), where('type', '==', role), limit(1));
+  }, [firestore, user, role]);
+
+  const { data: careRecipientsData } = useCollection<CareRecipient>(careRecipientsQuery);
+
+  useEffect(() => {
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      setRecipient(careRecipientsData[0]);
+    }
+  }, [careRecipientsData]);
+
+  const appointmentsQuery = useMemoFirebase(() => {
+    if (!user || !recipient) return null;
+    return query(
+      collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/appointments`),
+      where('date', '>', new Date().toISOString()),
+      orderBy('date', 'asc'),
+      limit(2)
+    );
+  }, [firestore, user, recipient]);
+
+  const medicationsQuery = useMemoFirebase(() => {
+    if (!user || !recipient) return null;
+    return query(
+      collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/medications`),
+      limit(2)
+    );
+  }, [firestore, user, recipient]);
+
+  const nutritionQuery = useMemoFirebase(() => {
+    if (!user || !recipient) return null;
+    return query(
+      collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/nutritionRecords`),
+      orderBy('date', 'desc'),
+      limit(1)
+    );
+  }, [firestore, user, recipient]);
+
+  const { data: upcomingAppointments } = useCollection<Appointment>(appointmentsQuery);
+  const { data: todaysMedications } = useCollection<Medication>(medicationsQuery);
+  const { data: recentNutrition } = useCollection<NutritionLog>(nutritionQuery);
+
 
   const chartConfig = {
     calories: {
@@ -75,7 +118,7 @@ export default function Dashboard() {
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            {upcomingAppointments.length > 0 ? (
+            {upcomingAppointments && upcomingAppointments.length > 0 ? (
               <ul className="space-y-3">
                 {upcomingAppointments.map((apt) => (
                   <li key={apt.id} className="flex items-start gap-3">
@@ -85,7 +128,7 @@ export default function Dashboard() {
                     <div>
                       <p className="font-medium">{t(apt.title)}</p>
                       <p className="text-sm text-muted-foreground">
-                        {apt.date.toLocaleDateString(language, {
+                        {new Date(apt.date).toLocaleDateString(language, {
                           weekday: "long",
                           month: "long",
                           day: "numeric",
@@ -110,7 +153,7 @@ export default function Dashboard() {
             <Pill className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            {todaysMedications.length > 0 ? (
+            {todaysMedications && todaysMedications.length > 0 ? (
               <ul className="space-y-3">
                 {todaysMedications.map((med) => (
                   <li key={med.id} className="flex items-center gap-3">
@@ -139,7 +182,7 @@ export default function Dashboard() {
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            {recentNutrition.length > 0 ? (
+            {recentNutrition && recentNutrition.length > 0 ? (
               <ul className="space-y-3">
                 {recentNutrition.map((log) => (
                   <li key={log.id} className="flex items-center gap-3">
@@ -195,6 +238,10 @@ export default function Dashboard() {
       </div>
     </div>
   );
+  
+  if (!recipient) {
+    return <AppShell><div>Loading...</div></AppShell>;
+  }
 
   return (
     <AppShell>

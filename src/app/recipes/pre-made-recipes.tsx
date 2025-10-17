@@ -4,8 +4,51 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
-import { preMadeRecipes } from "@/lib/data";
+import { PreMadeRecipe } from "@/lib/types";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
+// This will be replaced by Firestore data in a future step.
+const preMadeRecipes: PreMadeRecipe[] = [
+  {
+    id: "infant-1",
+    titleKey: "recipe_infant1_title",
+    descriptionKey: "recipe_infant1_description",
+    ingredientsKeys: ["recipe_infant1_ing1", "recipe_infant1_ing2"],
+    instructionsKeys: ["recipe_infant1_inst1", "recipe_infant1_inst2", "recipe_infant1_inst3"],
+    suitabilityKey: "recipe_infant1_suitability",
+    patientType: "infant",
+  },
+  {
+    id: "infant-2",
+    titleKey: "recipe_infant2_title",
+    descriptionKey: "recipe_infant2_description",
+    ingredientsKeys: ["recipe_infant2_ing1", "recipe_infant2_ing2", "recipe_infant2_ing3"],
+    instructionsKeys: ["recipe_infant2_inst1", "recipe_infant2_inst2", "recipe_infant2_inst3"],
+    suitabilityKey: "recipe_infant2_suitability",
+    patientType: "infant",
+  },
+  {
+    id: "senior-1",
+    titleKey: "recipe_senior1_title",
+    descriptionKey: "recipe_senior1_description",
+    ingredientsKeys: ["recipe_senior1_ing1", "recipe_senior1_ing2", "recipe_senior1_ing3", "recipe_senior1_ing4"],
+    instructionsKeys: ["recipe_senior1_inst1", "recipe_senior1_inst2", "recipe_senior1_inst3"],
+    suitabilityKey: "recipe_senior1_suitability",
+    patientType: "senior",
+
+  },
+  {
+    id: "senior-2",
+    titleKey: "recipe_senior2_title",
+    descriptionKey: "recipe_senior2_description",
+    ingredientsKeys: ["recipe_senior2_ing1", "recipe_senior2_ing2", "recipe_senior2_ing3", "recipe_senior2_ing4"],
+    instructionsKeys: ["recipe_senior2_inst1", "recipe_senior2_inst2", "recipe_senior2_inst3", "recipe_senior2_inst4"],
+    suitabilityKey: "recipe_senior2_suitability",
+    patientType: "senior",
+  }
+];
+
 
 export function PreMadeRecipes() {
   const { t } = useLanguage();

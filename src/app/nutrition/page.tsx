@@ -19,11 +19,44 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useLanguage } from "@/context/language-context";
-import { nutritionLogs } from "@/lib/data";
+import { NutritionLog, CareRecipient } from "@/lib/types";
 import { PlusCircle } from "lucide-react";
+import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
 
 export default function NutritionPage() {
   const { t, language } = useLanguage();
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const searchParams = useSearchParams();
+  const role = searchParams.get("role") || "infant";
+  
+  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
+
+  const careRecipientsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), where('type', '==', role), limit(1));
+  }, [firestore, user, role]);
+
+  const { data: careRecipientsData } = useCollection<CareRecipient>(careRecipientsQuery);
+
+  useEffect(() => {
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      setRecipient(careRecipientsData[0]);
+    }
+  }, [careRecipientsData]);
+
+  const nutritionQuery = useMemoFirebase(() => {
+    if (!user || !recipient) return null;
+    return collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/nutritionRecords`);
+  }, [firestore, user, recipient]);
+  
+  const { data: nutritionLogs, isLoading } = useCollection<NutritionLog>(nutritionQuery);
+
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -55,23 +88,27 @@ export default function NutritionPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {nutritionLogs.map((log) => (
-                  <TableRow key={log.id}>
-                    <TableCell className="font-medium">
-                      {log.recipientId === "1" ? "Baby Leo" : "Grandma May"}
-                    </TableCell>
-                    <TableCell>{t(log.food)}</TableCell>
-                    <TableCell>{log.calories}</TableCell>
-                    <TableCell>
-                      {log.date.toLocaleDateString(language, {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </TableCell>
-                    <TableCell>{log.time}</TableCell>
-                  </TableRow>
-                ))}
+                {isLoading ? (
+                  <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>
+                ) : (
+                  nutritionLogs && nutritionLogs.map((log) => (
+                    <TableRow key={log.id}>
+                      <TableCell className="font-medium">
+                        {recipient?.name}
+                      </TableCell>
+                      <TableCell>{t(log.food)}</TableCell>
+                      <TableCell>{log.calories}</TableCell>
+                      <TableCell>
+                        {new Date(log.date).toLocaleDateString(language, {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })}
+                      </TableCell>
+                      <TableCell>{log.time}</TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </CardContent>

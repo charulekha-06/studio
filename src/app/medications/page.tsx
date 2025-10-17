@@ -19,11 +19,43 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useLanguage } from "@/context/language-context";
-import { medications } from "@/lib/data";
+import { Medication, CareRecipient } from "@/lib/types";
 import { PlusCircle } from "lucide-react";
+import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function MedicationsPage() {
   const { t } = useLanguage();
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const searchParams = useSearchParams();
+  const role = searchParams.get("role") || "infant";
+  
+  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
+
+  const careRecipientsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), where('type', '==', role), limit(1));
+  }, [firestore, user, role]);
+
+  const { data: careRecipientsData } = useCollection<CareRecipient>(careRecipientsQuery);
+
+  useEffect(() => {
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      setRecipient(careRecipientsData[0]);
+    }
+  }, [careRecipientsData]);
+
+  const medicationsQuery = useMemoFirebase(() => {
+    if (!user || !recipient) return null;
+    return collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/medications`);
+  }, [firestore, user, recipient]);
+  
+  const { data: medications, isLoading } = useCollection<Medication>(medicationsQuery);
+
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -55,17 +87,21 @@ export default function MedicationsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {medications.map((med) => (
-                  <TableRow key={med.id}>
-                    <TableCell className="font-medium">
-                      {med.recipientId === "1" ? "Baby Leo" : "Grandma May"}
-                    </TableCell>
-                    <TableCell>{t(med.name)}</TableCell>
-                    <TableCell>{med.dosage}</TableCell>
-                    <TableCell>{med.time}</TableCell>
-                    <TableCell>{med.frequency}</TableCell>
-                  </TableRow>
-                ))}
+                {isLoading ? (
+                  <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>
+                ) : (
+                  medications && medications.map((med) => (
+                    <TableRow key={med.id}>
+                      <TableCell className="font-medium">
+                        {recipient?.name}
+                      </TableCell>
+                      <TableCell>{t(med.name)}</TableCell>
+                      <TableCell>{med.dosage}</TableCell>
+                      <TableCell>{med.time}</TableCell>
+                      <TableCell>{med.frequency}</TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </CardContent>

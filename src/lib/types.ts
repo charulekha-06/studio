@@ -3,19 +3,20 @@ export type CareRecipient = {
   name: string;
   type: "infant" | "senior";
   avatarUrl: string;
+  birthDate: string;
 };
 
 export type Appointment = {
   id: string;
   title: string;
   doctor: string;
-  date: Date;
+  date: string; // ISO 8601 format
   status: "scheduled" | "completed" | "canceled";
   recipientId: string;
 };
 
 export type Medication = {
-  id: string;
+  id:string;
   name: string;
   dosage: string;
   time: string;
@@ -28,14 +29,14 @@ export type NutritionLog = {
   food: string;
   calories: number;
   time: string;
-  date: Date;
+  date: string; // ISO 8601 format
   recipientId: string;
 };
 
 export type Vaccination = {
   id: string;
   name: string;
-  date: Date;
+  date: string; // ISO 8601 format
   status: "administered" | "due";
   recipientId: string;
 };

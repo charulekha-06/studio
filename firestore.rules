@@ -1,0 +1,230 @@
+/**
+ * @file Firestore Security Rules for CareNest Application
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model. Each caregiver can only
+ * access their own profile and the data of care recipients associated with them.
+ *
+ * Data Structure:
+ * The data is hierarchically organized under `/caregivers/{caregiverId}`, with
+ * subcollections for care recipients and their associated records. This structure
+ * facilitates simple, path-based security rules.
+ *
+ * Key Security Decisions:
+ * - Caregivers can only create, read, update, and delete data related to their
+ *   own caregiver and care recipient profiles.
+ * - Listing caregivers is disallowed.
+ *
+ * Denormalization for Authorization:
+ * - Each CareRecipient document has a `caregiverId` field that must match the ID
+ *   in the path `/caregivers/{caregiverId}`. This avoids the need for `get()`
+ *   calls to verify ownership.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Caregiver profiles are only accessible to the authenticated caregiver.
+     * @path /caregivers/{caregiverId}
+     * @allow (create) - A caregiver can create their own profile if request.auth.uid == caregiverId.
+     * @allow (get, update, delete) - A caregiver can get, update, or delete their own profile if request.auth.uid == caregiverId.
+     * @deny (create) - A caregiver cannot create a profile with an ID that doesn't match their UID.
+     * @deny (get, update, delete) - A caregiver cannot get, update, or delete another caregiver's profile.
+     * @principle Enforces document ownership for writes.
+     */
+    match /caregivers/{caregiverId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if false;
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Care recipient profiles are accessible only to the associated caregiver.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}
+     * @allow (create) - A caregiver can create a care recipient profile under their own caregiver ID if request.resource.data.caregiverId == caregiverId.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete care recipient profiles under their own caregiver ID.
+     * @deny (create) - A caregiver cannot create a care recipient profile under another caregiver's ID.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete care recipient profiles under another caregiver's ID.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId) && request.resource.data.caregiverId == caregiverId;
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Nutrition records are only accessible to the associated caregiver for their care recipients.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}/nutritionRecords/{nutritionRecordId}
+     * @allow (create) - A caregiver can create nutrition records for their care recipients.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete nutrition records for their care recipients.
+     * @deny (create) - A caregiver cannot create nutrition records for other caregivers' care recipients.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete nutrition records for other caregivers' care recipients.
+     * @principle Enforces document ownership and hierarchical data access.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId}/nutritionRecords/{nutritionRecordId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Medication records are only accessible to the associated caregiver for their care recipients.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}/medications/{medicationId}
+     * @allow (create) - A caregiver can create medication records for their care recipients.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete medication records for their care recipients.
+     * @deny (create) - A caregiver cannot create medication records for other caregivers' care recipients.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete medication records for other caregivers' care recipients.
+     * @principle Enforces document ownership and hierarchical data access.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId}/medications/{medicationId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Appointment records are only accessible to the associated caregiver for their care recipients.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}/appointments/{appointmentId}
+     * @allow (create) - A caregiver can create appointment records for their care recipients.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete appointment records for their care recipients.
+     * @deny (create) - A caregiver cannot create appointment records for other caregivers' care recipients.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete appointment records for other caregivers' care recipients.
+     * @principle Enforces document ownership and hierarchical data access.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId}/appointments/{appointmentId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Vaccination records are only accessible to the associated caregiver for their care recipients.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}/vaccinations/{vaccinationId}
+     * @allow (create) - A caregiver can create vaccination records for their care recipients.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete vaccination records for their care recipients.
+     * @deny (create) - A caregiver cannot create vaccination records for other caregivers' care recipients.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete vaccination records for other caregivers' care recipients.
+     * @principle Enforces document ownership and hierarchical data access.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId}/vaccinations/{vaccinationId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+
+    /**
+     * @description Recommendation records are only accessible to the associated caregiver for their care recipients.
+     * @path /caregivers/{caregiverId}/careRecipients/{careRecipientId}/recommendations/{recommendationId}
+     * @allow (create) - A caregiver can create recommendation records for their care recipients.
+     * @allow (get, list, update, delete) - A caregiver can get, list, update, or delete recommendation records for their care recipients.
+     * @deny (create) - A caregiver cannot create recommendation records for other caregivers' care recipients.
+     * @deny (get, list, update, delete) - A caregiver cannot get, list, update, or delete recommendation records for other caregivers' care recipients.
+     * @principle Enforces document ownership and hierarchical data access.
+     */
+    match /caregivers/{caregiverId}/careRecipients/{careRecipientId}/recommendations/{recommendationId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(caregiverId) {
+        return isSignedIn() && request.auth.uid == caregiverId;
+      }
+
+      function isExistingOwner(caregiverId) {
+        return isOwner(caregiverId) && resource != null;
+      }
+
+      allow get: if isOwner(caregiverId);
+      allow list: if isOwner(caregiverId);
+      allow create: if isOwner(caregiverId);
+      allow update: if isExistingOwner(caregiverId);
+      allow delete: if isExistingOwner(caregiverId);
+    }
+  }
+}

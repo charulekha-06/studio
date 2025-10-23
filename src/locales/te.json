@@ -178,6 +178,8 @@
   "password": "పాస్‌వర్డ్",
   "sign_in": "సైన్ ఇన్ చేయండి",
   "sign_up": "సైన్ అప్ చేయండి",
+  "login_no_account": "ఖాతా లేదా? సైన్ అప్ చేయండి",
+  "login_account_exists": "ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి",
   "nap_scheduler_title": "కునుకు షెడ్యూలర్",
   "nap_scheduler_description": "మీ శిశువు యొక్క జీవసంబంధ నిద్ర సరళి ఆధారంగా వారి కునుకులను ప్లాన్ చేయండి.",
   "infant_birth_date": "శిశువు పుట్టిన తేదీ",
@@ -188,9 +190,7 @@
   "recommended_nap_time": "సిఫార్సు చేయబడిన కునుకు సమయం",
   "set_prep_alarm": "సిద్ధం అలారం",
   "set_nap_alarm": "కునుకు అలారం",
-  "set_wake_alarm": "మేల్కొలుపు అలారం",
-  "phone_number": "ఫోన్ నంబర్",
-  "send_code": "కోడ్ పంపండి",
-  "verification_code": "ధృవీకరణ కోడ్",
-  "verify_code": "కోడ్‌ను ధృవీకరించండి"
+  "set_wake_alarm": "మేల్కొలుపు అలారం"
 }
+
+    

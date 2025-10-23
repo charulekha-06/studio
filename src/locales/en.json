@@ -178,6 +178,8 @@
   "password": "Password",
   "sign_in": "Sign In",
   "sign_up": "Sign Up",
+  "login_no_account": "Don't have an account? Sign up",
+  "login_account_exists": "Already have an account? Sign in",
   "nap_scheduler_title": "Nap Scheduler",
   "nap_scheduler_description": "Plan your infant's naps based on their biological sleep patterns.",
   "infant_birth_date": "Infant's Birth Date",
@@ -188,9 +190,7 @@
   "recommended_nap_time": "Recommended Nap Time",
   "set_prep_alarm": "Prep Alarm",
   "set_nap_alarm": "Nap Alarm",
-  "set_wake_alarm": "Wake Alarm",
-  "phone_number": "Phone Number",
-  "send_code": "Send Code",
-  "verification_code": "Verification Code",
-  "verify_code": "Verify Code"
+  "set_wake_alarm": "Wake Alarm"
 }
+
+    

@@ -178,6 +178,8 @@
   "password": "پاس ورڈ",
   "sign_in": "سائن ان کریں",
   "sign_up": "سائن اپ کریں",
+  "login_no_account": "اکاؤنٹ نہیں ہے؟ سائن اپ کریں",
+  "login_account_exists": "پہلے سے ہی اکاؤنٹ ہے؟ سائن ان کریں",
   "nap_scheduler_title": "جھپکی کا شیڈولر",
   "nap_scheduler_description": "اپنے بچے کی جھپکیوں کو ان کی حیاتیاتی نیند کے نمونوں کی بنیاد پر منصوبہ بنائیں۔",
   "infant_birth_date": "بچے کی تاریخ پیدائش",
@@ -188,9 +190,7 @@
   "recommended_nap_time": "تجویز کردہ جھپکی کا وقت",
   "set_prep_alarm": "تیاری کا الارم",
   "set_nap_alarm": "جھپکی کا الارم",
-  "set_wake_alarm": "جاگنے کا الارم",
-  "phone_number": "فون نمبر",
-  "send_code": "کوڈ بھیجیں",
-  "verification_code": "تصدیقی کوڈ",
-  "verify_code": "کوڈ کی تصدیق کریں"
+  "set_wake_alarm": "جاگنے کا الارم"
 }
+
+    

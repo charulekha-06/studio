@@ -186,5 +186,9 @@
   "recommended_nap_time": "Recommended Nap Time",
   "set_prep_alarm": "Prep Alarm",
   "set_nap_alarm": "Nap Alarm",
-  "set_wake_alarm": "Wake Alarm"
+  "set_wake_alarm": "Wake Alarm",
+  "phone_number": "Phone Number",
+  "send_code": "Send Code",
+  "verification_code": "Verification Code",
+  "verify_code": "Verify Code"
 }

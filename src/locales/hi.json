@@ -186,5 +186,9 @@
   "recommended_nap_time": "अनुशंसित झपकी का समय",
   "set_prep_alarm": "तैयारी अलार्म",
   "set_nap_alarm": "झपकी अलार्म",
-  "set_wake_alarm": "जागने का अलार्म"
+  "set_wake_alarm": "जागने का अलार्म",
+  "phone_number": "फ़ोन नंबर",
+  "send_code": "कोड भेजें",
+  "verification_code": "पुષ્ટિકરણ کوڈ",
+  "verify_code": "कोड सत्यापित करें"
 }

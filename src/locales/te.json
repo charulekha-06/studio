@@ -186,5 +186,9 @@
   "recommended_nap_time": "సిఫార్సు చేయబడిన కునుకు సమయం",
   "set_prep_alarm": "సిద్ధం అలారం",
   "set_nap_alarm": "కునుకు అలారం",
-  "set_wake_alarm": "మేల్కొలుపు అలారం"
+  "set_wake_alarm": "మేల్కొలుపు అలారం",
+  "phone_number": "ఫోన్ నంబర్",
+  "send_code": "కోడ్ పంపండి",
+  "verification_code": "ధృవీకరణ కోడ్",
+  "verify_code": "కోడ్‌ను ధృవీకరించండి"
 }

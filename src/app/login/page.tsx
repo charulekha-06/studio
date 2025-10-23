@@ -21,19 +21,24 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { useAuth, useUser, initiateEmailSignIn, initiateEmailSignUp } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 import { Logo } from '@/components/icons/logo';
+import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
 
-const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
+const phoneSchema = z.object({
+  phone: z.string().min(10, "Please enter a valid phone number."),
 });
 
-type LoginValues = z.infer<typeof loginSchema>;
+const codeSchema = z.object({
+  code: z.string().length(6, "Verification code must be 6 digits."),
+});
+
+type PhoneValues = z.infer<typeof phoneSchema>;
+type CodeValues = z.infer<typeof codeSchema>;
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -43,12 +48,19 @@ export default function LoginPage() {
   const role = searchParams.get('role');
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
 
-  const form = useForm<LoginValues>({
-    resolver: zodResolver(loginSchema),
+  const phoneForm = useForm<PhoneValues>({
+    resolver: zodResolver(phoneSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      phone: '',
+    },
+  });
+
+  const codeForm = useForm<CodeValues>({
+    resolver: zodResolver(codeSchema),
+    defaultValues: {
+      code: '',
     },
   });
 
@@ -58,15 +70,46 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, role, router]);
 
-  const handleSignIn = (data: LoginValues) => {
+  useEffect(() => {
+    if (!auth) return;
+    const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+      'size': 'invisible',
+      'callback': (response: any) => {
+        // reCAPTCHA solved, allow signInWithPhoneNumber.
+      }
+    });
+    // @ts-ignore
+    window.recaptchaVerifier = recaptchaVerifier;
+  }, [auth]);
+
+
+  const handleSendCode = async (data: PhoneValues) => {
     setIsSubmitting(true);
-    initiateEmailSignIn(auth, data.email, data.password);
+    try {
+      // @ts-ignore
+      const confirmation = await signInWithPhoneNumber(auth, data.phone, window.recaptchaVerifier);
+      setConfirmationResult(confirmation);
+    } catch (error) {
+      console.error("Error sending verification code", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleSignUp = (data: LoginValues) => {
+  const handleVerifyCode = async (data: CodeValues) => {
+    if (!confirmationResult) return;
     setIsSubmitting(true);
-    initiateEmailSignUp(auth, data.email, data.password);
+    try {
+      await confirmationResult.confirm(data.code);
+      // User signed in successfully. The useEffect will redirect.
+    } catch (error) {
+      console.error("Error verifying code", error);
+      codeForm.setError("code", { type: "manual", message: "Invalid verification code." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
 
   if (isUserLoading) {
     return (
@@ -85,62 +128,68 @@ export default function LoginPage() {
           <CardDescription>{t('login_subtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('email')}</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="email"
-                        placeholder="you@example.com"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('password')}</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2 pt-2">
+          {!confirmationResult ? (
+            <Form {...phoneForm}>
+              <form onSubmit={phoneForm.handleSubmit(handleSendCode)} className="space-y-4">
+                <FormField
+                  control={phoneForm.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('phone_number')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="tel"
+                          placeholder="+1 123 456 7890"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Button
-                  onClick={form.handleSubmit(handleSignIn)}
+                  type="submit"
                   disabled={isSubmitting}
                   className="w-full"
                 >
                   {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  {t('sign_in')}
+                  {t('send_code')}
                 </Button>
+              </form>
+            </Form>
+          ) : (
+            <Form {...codeForm}>
+              <form onSubmit={codeForm.handleSubmit(handleVerifyCode)} className="space-y-4">
+                <FormField
+                  control={codeForm.control}
+                  name="code"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('verification_code')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="text"
+                          placeholder="123456"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Button
-                  onClick={form.handleSubmit(handleSignUp)}
+                  type="submit"
                   disabled={isSubmitting}
-                  variant="outline"
                   className="w-full"
                 >
-                  {t('sign_up')}
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {t('verify_code')}
                 </Button>
-              </div>
-            </form>
-          </Form>
+              </form>
+            </Form>
+          )}
+          <div id="recaptcha-container" className="mt-4"></div>
         </CardContent>
       </Card>
     </div>

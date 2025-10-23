@@ -186,5 +186,9 @@
   "recommended_nap_time": "تجویز کردہ جھپکی کا وقت",
   "set_prep_alarm": "تیاری کا الارم",
   "set_nap_alarm": "جھپکی کا الارم",
-  "set_wake_alarm": "جاگنے کا الارم"
+  "set_wake_alarm": "جاگنے کا الارم",
+  "phone_number": "فون نمبر",
+  "send_code": "کوڈ بھیجیں",
+  "verification_code": "تصدیقی کوڈ",
+  "verify_code": "کوڈ کی تصدیق کریں"
 }

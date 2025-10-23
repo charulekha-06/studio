@@ -186,5 +186,9 @@
   "recommended_nap_time": "ശുപാർശ ചെയ്യുന്ന ഉറക്ക സമയം",
   "set_prep_alarm": "തയ്യാറെടുപ്പ് അലാറം",
   "set_nap_alarm": "ഉറക്ക അലാറം",
-  "set_wake_alarm": "ഉണർത്തൽ അലാറം"
+  "set_wake_alarm": "ഉണർത്തൽ അലാറം",
+  "phone_number": "ഫോൺ നമ്പർ",
+  "send_code": "കോഡ് അയയ്ക്കുക",
+  "verification_code": "സ്ഥിരീകരണ കോഡ്",
+  "verify_code": "കോഡ് സ്ഥിരീകരിക്കുക"
 }

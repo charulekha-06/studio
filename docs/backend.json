@@ -31,8 +31,7 @@
       "required": [
         "id",
         "firstName",
-        "lastName",
-        "email"
+        "lastName"
       ]
     },
     "CareRecipient": {
@@ -293,8 +292,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "phone"
     ]
   },
   "firestore": {

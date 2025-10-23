@@ -41,7 +41,7 @@ export default function Home() {
     setStep("role");
   };
 
-  const handleSelectRole = (selectedRole: "infant" | "senior") => {
+  const handleSelectRole = (selectedRole: "infant" | "senior" | "both") => {
     router.push(`/login?role=${selectedRole}`);
   };
   

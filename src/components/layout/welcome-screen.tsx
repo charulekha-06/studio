@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Baby, PersonStanding, Users } from 'lucide-react';
+import { Baby, PersonStanding } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
@@ -19,7 +19,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center p-4 bg-gray-50">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-50 p-4 md:py-12">
       <div className="text-center mb-12 animate-slide-up-fade-in">
         <Logo className="h-20 w-20 mx-auto text-primary" />
         <h1 className="mt-4 text-5xl font-headline text-gray-800">{t('welcome_title')}</h1>
@@ -68,8 +68,8 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         >
           <CardHeader>
             <div className="relative mx-auto h-24 w-24">
-              <Baby className="absolute -left-3 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
-              <PersonStanding className="absolute -right-3 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
+               <Baby className="absolute -left-2 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
+               <PersonStanding className="absolute -right-2 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
             </div>
           </CardHeader>
           <CardContent>

@@ -67,7 +67,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
           onClick={() => handleRoleSelection('both')}
         >
           <CardHeader>
-            <Users className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
+            <Baby className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
           </CardHeader>
           <CardContent>
             <CardTitle className="text-2xl font-headline text-gray-700">{t('infant_and_senior_card_title')}</CardTitle>

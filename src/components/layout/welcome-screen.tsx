@@ -67,9 +67,9 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
           onClick={() => handleRoleSelection('both')}
         >
           <CardHeader>
-            <div className="flex justify-center items-center gap-4">
-              <Baby className="h-20 w-20 text-secondary group-hover:text-primary transition-colors" />
-              <PersonStanding className="h-20 w-20 text-secondary group-hover:text-primary transition-colors" />
+            <div className="flex justify-center items-center -space-x-4">
+              <Baby className="h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
+              <PersonStanding className="h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
             </div>
           </CardHeader>
           <CardContent>

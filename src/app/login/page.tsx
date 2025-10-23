@@ -56,22 +56,26 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, role, router]);
 
-  useEffect(() => {
-    if (!auth) return;
-    const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-      'size': 'invisible',
-      'callback': (response: any) => {
-        // reCAPTCHA solved, allow signInWithPhoneNumber.
+  const getRecaptchaVerifier = () => {
+    if (!(window as any).recaptchaVerifier) {
+      if (!auth) {
+        throw new Error("Firebase Auth is not initialized.");
       }
-    });
-
-    (window as any).recaptchaVerifier = recaptchaVerifier;
-  }, [auth]);
+      (window as any).recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+        'size': 'invisible',
+        'callback': (response: any) => {
+          // reCAPTCHA solved, allow signInWithPhoneNumber.
+        }
+      });
+    }
+    return (window as any).recaptchaVerifier;
+  }
 
   const handleSendCode = async (data: PhoneValues) => {
+    if (!auth) return;
     setIsSubmitting(true);
     try {
-      const verifier = (window as any).recaptchaVerifier;
+      const verifier = getRecaptchaVerifier();
       const confirmation = await signInWithPhoneNumber(auth, data.phone, verifier);
       setConfirmationResult(confirmation);
     } catch (error) {

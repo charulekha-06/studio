@@ -31,14 +31,16 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { generateRecipes } from "./actions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RecipeSuggestionsOutput } from "@/ai/flows/recipe-suggestions";
 import { CookingPot, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useSearchParams } from "next/navigation";
+import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
+import { CareRecipient } from "@/lib/types";
+import { collection, query, limit } from "firebase/firestore";
 
 export const recipeSchema = z.object({
   patientType: z.enum(["infant", "senior"]),
@@ -50,16 +52,32 @@ export function RecipeForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
-  const form = useForm<z.infer<typeof recipeSchema>>({
+  const careRecipientsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
+  }, [firestore, user]);
+
+  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
+
+   const form = useForm<z.infer<typeof recipeSchema>>({
     resolver: zodResolver(recipeSchema),
     defaultValues: {
-      patientType: role === "infant" ? "infant" : "senior",
+      patientType: "infant",
       ingredients: "",
     },
   });
+
+  useEffect(() => {
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      const currentRecipient = careRecipientsData[0];
+      setRecipient(currentRecipient);
+      form.setValue("patientType", currentRecipient.isInfant ? "infant" : "senior");
+    }
+  }, [careRecipientsData, form]);
 
   async function onSubmit(values: z.infer<typeof recipeSchema>) {
     setIsLoading(true);
@@ -78,6 +96,10 @@ export function RecipeForm() {
     }
 
     setIsLoading(false);
+  }
+  
+  if (isLoadingRecipients) {
+    return <div>Loading form...</div>
   }
 
   return (

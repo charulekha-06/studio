@@ -23,7 +23,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useAuth, useUser } from '@/firebase';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
@@ -44,19 +44,16 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const role = searchParams.get('role');
-  const { t } = useLanguage();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [isSignUp, setIsSignUp] = useState(false);
 
   useEffect(() => {
-    if (!isUserLoading && user && role) {
-      router.push(`/dashboard?role=${role}`);
+    if (!isUserLoading && user) {
+      router.push(`/dashboard`);
     }
-  }, [user, isUserLoading, role, router]);
+  }, [user, isUserLoading, router]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -65,6 +62,8 @@ export default function LoginPage() {
       password: '',
     },
   });
+
+  const { t } = useLanguage();
 
   const handleSubmit = async (data: FormValues) => {
     if (!auth) return;
@@ -176,5 +175,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    

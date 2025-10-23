@@ -26,21 +26,18 @@ import { useLanguage } from "@/context/language-context";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 
 export default function AppointmentsPage() {
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
   
   const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
     return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user, role]);
+  }, [firestore, user]);
 
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
@@ -98,12 +95,12 @@ export default function AppointmentsPage() {
                   appointments && appointments.map((apt) => (
                     <TableRow key={apt.id}>
                       <TableCell className="font-medium">
-                        {recipient?.name}
+                        {`${recipient.firstName} ${recipient.lastName}`}
                       </TableCell>
-                      <TableCell>{t(apt.title)}</TableCell>
-                      <TableCell>{apt.doctor}</TableCell>
+                      <TableCell>{apt.purpose}</TableCell>
+                      <TableCell>{apt.provider}</TableCell>
                       <TableCell>
-                        {new Date(apt.date).toLocaleDateString(language, {
+                        {new Date(apt.timestamp).toLocaleDateString(language, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
@@ -111,14 +108,14 @@ export default function AppointmentsPage() {
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={apt.status === "scheduled" ? "default" : "secondary"}
+                          variant={"secondary"}
                           className={cn({
-                            "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300": apt.status === "completed",
-                            "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300": apt.status === "scheduled",
-                            "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300": apt.status === "canceled",
+                            "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300": apt.notes === "completed",
+                            "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300": apt.notes === "scheduled",
+                            "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300": apt.notes === "canceled",
                           })}
                         >
-                          {apt.status}
+                          {apt.notes}
                         </Badge>
                       </TableCell>
                     </TableRow>

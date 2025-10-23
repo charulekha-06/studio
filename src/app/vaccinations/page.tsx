@@ -26,22 +26,18 @@ import { PlusCircle } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-
 
 export default function VaccinationsPage() {
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
   
   const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
     return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user, role]);
+  }, [firestore, user]);
 
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
@@ -88,7 +84,7 @@ export default function VaccinationsPage() {
                   <TableHead>{t('recipient')}</TableHead>
                   <TableHead>{t('vaccine')}</TableHead>
                   <TableHead>{t('date')}</TableHead>
-                  <TableHead>{t('status')}</TableHead>
+                  <TableHead>Next Due</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -98,26 +94,22 @@ export default function VaccinationsPage() {
                   vaccinations && vaccinations.map((vac) => (
                     <TableRow key={vac.id}>
                       <TableCell className="font-medium">
-                        {recipient?.name}
+                        {`${recipient.firstName} ${recipient.lastName}`}
                       </TableCell>
-                      <TableCell>{t(vac.name)}</TableCell>
+                      <TableCell>{vac.name}</TableCell>
                       <TableCell>
-                        {new Date(vac.date).toLocaleDateString(language, {
+                        {new Date(vac.dateAdministered).toLocaleDateString(language, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
                         })}
                       </TableCell>
                       <TableCell>
-                        <Badge
-                          variant={vac.status === "due" ? "default" : "secondary"}
-                          className={cn({
-                            "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300": vac.status === "administered",
-                            "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300": vac.status === "due",
-                          })}
-                        >
-                          {vac.status}
-                        </Badge>
+                        {vac.nextDueDate ? new Date(vac.nextDueDate).toLocaleDateString(language, {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        }) : 'N/A'}
                       </TableCell>
                     </TableRow>
                   ))

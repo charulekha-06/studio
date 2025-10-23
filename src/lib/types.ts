@@ -1,44 +1,50 @@
+
 export type CareRecipient = {
   id: string;
-  name: string;
-  type: "infant" | "senior";
-  avatarUrl: string;
-  birthDate: string;
+  firstName: string;
+  lastName: string;
+  isInfant: boolean;
+  dateOfBirth: string;
+  caregiverId: string;
 };
 
 export type Appointment = {
   id: string;
-  title: string;
-  doctor: string;
-  date: string; // ISO 8601 format
-  status: "scheduled" | "completed" | "canceled";
-  recipientId: string;
+  careRecipientId: string;
+  timestamp: string; // ISO 8601 format
+  location: string;
+  provider: string;
+  purpose: string;
+  notes: string; // Used for status
 };
 
 export type Medication = {
   id:string;
+  careRecipientId: string;
   name: string;
   dosage: string;
-  time: string;
   frequency: string;
-  recipientId: string;
+  route: string;
+  notes: string;
 };
 
-export type NutritionLog = {
+export type NutritionRecord = {
   id: string;
-  food: string;
-  calories: number;
-  time: string;
-  date: string; // ISO 8601 format
-  recipientId: string;
+  careRecipientId: string;
+  timestamp: string; // ISO 8601 format
+  foodName: string;
+  quantity: number;
+  unit: string;
+  notes: string;
 };
 
 export type Vaccination = {
   id: string;
+  careRecipientId: string;
   name: string;
-  date: string; // ISO 8601 format
-  status: "administered" | "due";
-  recipientId: string;
+  dateAdministered: string; // ISO 8601 format
+  nextDueDate?: string; // ISO 8601 format
+  notes: string;
 };
 
 export type PreMadeRecipe = {

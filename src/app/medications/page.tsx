@@ -24,21 +24,18 @@ import { PlusCircle } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 
 export default function MedicationsPage() {
   const { t } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
   
   const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
     return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user, role]);
+  }, [firestore, user]);
 
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
@@ -85,7 +82,7 @@ export default function MedicationsPage() {
                   <TableHead>{t('recipient')}</TableHead>
                   <TableHead>{t('medication')}</TableHead>
                   <TableHead>{t('dosage')}</TableHead>
-                  <TableHead>{t('time')}</TableHead>
+                  <TableHead>{t('route')}</TableHead>
                   <TableHead>{t('frequency')}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -96,11 +93,11 @@ export default function MedicationsPage() {
                   medications && medications.map((med) => (
                     <TableRow key={med.id}>
                       <TableCell className="font-medium">
-                        {recipient?.name}
+                        {`${recipient.firstName} ${recipient.lastName}`}
                       </TableCell>
-                      <TableCell>{t(med.name)}</TableCell>
+                      <TableCell>{med.name}</TableCell>
                       <TableCell>{med.dosage}</TableCell>
-                      <TableCell>{med.time}</TableCell>
+                      <TableCell>{med.route}</TableCell>
                       <TableCell>{med.frequency}</TableCell>
                     </TableRow>
                   ))

@@ -4,9 +4,10 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
-import { PreMadeRecipe } from "@/lib/types";
-import { useSearchParams } from "next/navigation";
+import { PreMadeRecipe, CareRecipient } from "@/lib/types";
 import { useEffect, useState } from "react";
+import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
+import { collection, query, limit } from "firebase/firestore";
 
 // This will be replaced by Firestore data in a future step.
 const preMadeRecipes: PreMadeRecipe[] = [
@@ -52,10 +53,29 @@ const preMadeRecipes: PreMadeRecipe[] = [
 
 export function PreMadeRecipes() {
   const { t } = useLanguage();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
-  const recipesToShow = preMadeRecipes.filter(r => r.patientType === role);
+  const careRecipientsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
+  }, [firestore, user]);
+
+  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
+
+  useEffect(() => {
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      setRecipient(careRecipientsData[0]);
+    }
+  }, [careRecipientsData]);
+
+  if (isLoadingRecipients || !recipient) {
+    return <div>Loading...</div>;
+  }
+
+  const patientType = recipient.isInfant ? "infant" : "senior";
+  const recipesToShow = preMadeRecipes.filter(r => r.patientType === patientType);
 
   return (
     <Accordion type="single" collapsible className="w-full">

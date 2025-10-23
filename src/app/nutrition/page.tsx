@@ -19,27 +19,23 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useLanguage } from "@/context/language-context";
-import { NutritionLog, CareRecipient } from "@/lib/types";
+import { NutritionRecord, CareRecipient } from "@/lib/types";
 import { PlusCircle } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-
 
 export default function NutritionPage() {
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
   
   const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
   const careRecipientsQuery = useMemoFirebase(() => {
     if (!user) return null;
     return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user, role]);
+  }, [firestore, user]);
 
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
@@ -54,7 +50,7 @@ export default function NutritionPage() {
     return collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/nutritionRecords`);
   }, [firestore, user, recipient]);
   
-  const { data: nutritionLogs, isLoading } = useCollection<NutritionLog>(nutritionQuery);
+  const { data: nutritionLogs, isLoading } = useCollection<NutritionRecord>(nutritionQuery);
 
   if (isLoadingRecipients || !recipient) {
     return <AppShell><div>Loading...</div></AppShell>;
@@ -86,9 +82,8 @@ export default function NutritionPage() {
                 <TableRow>
                   <TableHead>{t('recipient')}</TableHead>
                   <TableHead>{t('food')}</TableHead>
-                  <TableHead>{t('calories')}</TableHead>
+                  <TableHead>Quantity</TableHead>
                   <TableHead>{t('date')}</TableHead>
-                  <TableHead>{t('time')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -98,18 +93,19 @@ export default function NutritionPage() {
                   nutritionLogs && nutritionLogs.map((log) => (
                     <TableRow key={log.id}>
                       <TableCell className="font-medium">
-                        {recipient?.name}
+                        {`${recipient.firstName} ${recipient.lastName}`}
                       </TableCell>
-                      <TableCell>{t(log.food)}</TableCell>
-                      <TableCell>{log.calories}</TableCell>
+                      <TableCell>{log.foodName}</TableCell>
+                      <TableCell>{log.quantity} {log.unit}</TableCell>
                       <TableCell>
-                        {new Date(log.date).toLocaleDateString(language, {
+                        {new Date(log.timestamp).toLocaleDateString(language, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
+                          hour: 'numeric',
+                          minute: 'numeric'
                         })}
                       </TableCell>
-                      <TableCell>{log.time}</TableCell>
                     </TableRow>
                   ))
                 )}

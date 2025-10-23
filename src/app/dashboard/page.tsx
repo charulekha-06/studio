@@ -23,8 +23,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { PageHeader } from "@/components/layout/page-header";
-import { useSearchParams } from "next/navigation";
-import { CareRecipient, Appointment, Medication, NutritionLog } from "@/lib/types";
+import { CareRecipient, Appointment, Medication, NutritionRecord } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, where, limit, orderBy } from "firebase/firestore";
@@ -42,8 +41,6 @@ const nutritionChartData = [
 
 
 export default function Dashboard() {
-  const searchParams = useSearchParams();
-  const role = searchParams.get("role") || "infant";
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
@@ -67,8 +64,8 @@ export default function Dashboard() {
     if (!user || !recipient) return null;
     return query(
       collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/appointments`),
-      where('date', '>', new Date().toISOString()),
-      orderBy('date', 'asc'),
+      where('timestamp', '>', new Date().toISOString()),
+      orderBy('timestamp', 'asc'),
       limit(2)
     );
   }, [firestore, user, recipient]);
@@ -85,14 +82,14 @@ export default function Dashboard() {
     if (!user || !recipient) return null;
     return query(
       collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/nutritionRecords`),
-      orderBy('date', 'desc'),
+      orderBy('timestamp', 'desc'),
       limit(1)
     );
   }, [firestore, user, recipient]);
 
   const { data: upcomingAppointments } = useCollection<Appointment>(appointmentsQuery);
   const { data: todaysMedications } = useCollection<Medication>(medicationsQuery);
-  const { data: recentNutrition } = useCollection<NutritionLog>(nutritionQuery);
+  const { data: recentNutrition } = useCollection<NutritionRecord>(nutritionQuery);
 
 
   const chartConfig = {
@@ -121,9 +118,9 @@ export default function Dashboard() {
                       <Calendar className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{t(apt.title)}</p>
+                      <p className="font-medium">{apt.purpose}</p>
                       <p className="text-sm text-muted-foreground">
-                        {new Date(apt.date).toLocaleDateString(language, {
+                        {new Date(apt.timestamp).toLocaleDateString(language, {
                           weekday: "long",
                           month: "long",
                           day: "numeric",
@@ -156,9 +153,9 @@ export default function Dashboard() {
                       <Pill className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{t(med.name)}</p>
+                      <p className="font-medium">{med.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        {med.dosage} - {med.time}
+                        {med.dosage} - {med.frequency}
                       </p>
                     </div>
                   </li>
@@ -185,9 +182,9 @@ export default function Dashboard() {
                       <Utensils className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{t(log.food)}</p>
+                      <p className="font-medium">{log.foodName}</p>
                       <p className="text-sm text-muted-foreground">
-                        {log.calories} {t('calories')}
+                        {log.quantity} {log.unit}
                       </p>
                     </div>
                   </li>
@@ -240,7 +237,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <PageHeader title={t('dashboard_title').replace('{recipientName}', recipient.name)} description={t('dashboard_description')} />
+      <PageHeader title={t('dashboard_title').replace('{recipientName}', `${recipient.firstName} ${recipient.lastName}`)} description={t('dashboard_description')} />
       {renderCareContent()}
     </AppShell>
   );

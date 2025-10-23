@@ -25,9 +25,7 @@ export default function Home() {
 
       if (user) {
         // If user is logged in, they have already onboarded.
-        // We assume a default role or previously stored role.
-        // For now, we'll default to 'infant' if no other role is found.
-        router.push(`/dashboard?role=infant`);
+        router.push(`/dashboard`);
       } else {
         // If no user, start the onboarding flow.
         setStep("language");
@@ -35,14 +33,14 @@ export default function Home() {
     }, 2000); // Splash screen duration
 
     return () => clearTimeout(timer);
-  }, [isUserLoading, user]);
+  }, [isUserLoading, user, router]);
 
   const handleLanguageSelected = () => {
     setStep("role");
   };
 
   const handleSelectRole = (selectedRole: "infant" | "senior" | "both") => {
-    router.push(`/login?role=${selectedRole}`);
+    router.push(`/login`);
   };
   
   if (isUserLoading || step === "splash") {

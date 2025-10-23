@@ -49,6 +49,7 @@ export default function LoginPage() {
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
+  const [recaptchaVerifier, setRecaptchaVerifier] = useState<RecaptchaVerifier | null>(null);
 
   const phoneForm = useForm<PhoneValues>({
     resolver: zodResolver(phoneSchema),
@@ -70,24 +71,22 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, role, router]);
 
-  useEffect(() => {
-    if (!auth) return;
-    const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-      'size': 'invisible',
-      'callback': (response: any) => {
-        // reCAPTCHA solved, allow signInWithPhoneNumber.
-      }
-    });
-    // @ts-ignore
-    window.recaptchaVerifier = recaptchaVerifier;
-  }, [auth]);
-
 
   const handleSendCode = async (data: PhoneValues) => {
     setIsSubmitting(true);
     try {
-      // @ts-ignore
-      const confirmation = await signInWithPhoneNumber(auth, data.phone, window.recaptchaVerifier);
+      let verifier = recaptchaVerifier;
+      if (!verifier) {
+        verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+            'callback': () => {
+              // reCAPTCHA solved, allow signInWithPhoneNumber.
+            }
+        });
+        setRecaptchaVerifier(verifier);
+      }
+      
+      const confirmation = await signInWithPhoneNumber(auth, data.phone, verifier);
       setConfirmationResult(confirmation);
     } catch (error) {
       console.error("Error sending verification code", error);

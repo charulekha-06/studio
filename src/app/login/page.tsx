@@ -49,21 +49,6 @@ export default function LoginPage() {
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
-  const [recaptchaVerifier, setRecaptchaVerifier] = useState<RecaptchaVerifier | null>(null);
-
-  const phoneForm = useForm<PhoneValues>({
-    resolver: zodResolver(phoneSchema),
-    defaultValues: {
-      phone: '',
-    },
-  });
-
-  const codeForm = useForm<CodeValues>({
-    resolver: zodResolver(codeSchema),
-    defaultValues: {
-      code: '',
-    },
-  });
 
   useEffect(() => {
     if (!isUserLoading && user && role) {
@@ -71,21 +56,22 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, role, router]);
 
+  useEffect(() => {
+    if (!auth) return;
+    const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+      'size': 'invisible',
+      'callback': (response: any) => {
+        // reCAPTCHA solved, allow signInWithPhoneNumber.
+      }
+    });
+
+    (window as any).recaptchaVerifier = recaptchaVerifier;
+  }, [auth]);
 
   const handleSendCode = async (data: PhoneValues) => {
     setIsSubmitting(true);
     try {
-      let verifier = recaptchaVerifier;
-      if (!verifier) {
-        verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-            'size': 'invisible',
-            'callback': () => {
-              // reCAPTCHA solved, allow signInWithPhoneNumber.
-            }
-        });
-        setRecaptchaVerifier(verifier);
-      }
-      
+      const verifier = (window as any).recaptchaVerifier;
       const confirmation = await signInWithPhoneNumber(auth, data.phone, verifier);
       setConfirmationResult(confirmation);
     } catch (error) {
@@ -109,6 +95,19 @@ export default function LoginPage() {
     }
   };
 
+  const phoneForm = useForm<PhoneValues>({
+    resolver: zodResolver(phoneSchema),
+    defaultValues: {
+      phone: '',
+    },
+  });
+
+  const codeForm = useForm<CodeValues>({
+    resolver: zodResolver(codeSchema),
+    defaultValues: {
+      code: '',
+    },
+  });
 
   if (isUserLoading) {
     return (

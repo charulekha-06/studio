@@ -11,40 +11,40 @@ export type CareRecipient = {
 export type Appointment = {
   id: string;
   careRecipientId: string;
-  timestamp: string; // ISO 8601 format
-  location: string;
-  provider: string;
-  purpose: string;
-  notes: string; // Used for status
+  timestamp?: string; // ISO 8601 format
+  location?: string;
+  provider?: string;
+  purpose?: string;
+  notes?: string; // Used for status
 };
 
 export type Medication = {
   id:string;
   careRecipientId: string;
-  name: string;
-  dosage: string;
-  frequency: string;
-  route: string;
-  notes: string;
+  name?: string;
+  dosage?: string;
+  frequency?: string;
+  route?: string;
+  notes?: string;
 };
 
 export type NutritionRecord = {
   id: string;
   careRecipientId: string;
-  timestamp: string; // ISO 8601 format
-  foodName: string;
-  quantity: number;
-  unit: string;
-  notes: string;
+  timestamp?: string; // ISO 8601 format
+  foodName?: string;
+  quantity?: number;
+  unit?: string;
+  notes?: string;
 };
 
 export type Vaccination = {
   id: string;
   careRecipientId: string;
-  name: string;
-  dateAdministered: string; // ISO 8601 format
+  name?: string;
+  dateAdministered?: string; // ISO 8601 format
   nextDueDate?: string; // ISO 8601 format
-  notes: string;
+  notes?: string;
 };
 
 export type PreMadeRecipe = {

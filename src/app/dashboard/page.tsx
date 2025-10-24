@@ -28,17 +28,7 @@ import { useLanguage } from "@/context/language-context";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, where, limit, orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
-
-const nutritionChartData = [
-  { date: "Mon", calories: 2200 },
-  { date: "Tue", calories: 2100 },
-  { date: "Wed", calories: 2300 },
-  { date: "Thu", calories: 2400 },
-  { date: "Fri", calories: 2150 },
-  { date: "Sat", calories: 2350 },
-  { date: "Sun", calories: 2450 },
-];
-
+import { format, subDays } from "date-fns";
 
 export default function Dashboard() {
   const { t, language } = useLanguage();
@@ -77,19 +67,46 @@ export default function Dashboard() {
       limit(2)
     );
   }, [firestore, user, recipient]);
-
+  
+  const sevenDaysAgo = subDays(new Date(), 7).toISOString();
   const nutritionQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;
     return query(
       collection(firestore, `caregivers/${user.uid}/careRecipients/${recipient.id}/nutritionRecords`),
-      orderBy('timestamp', 'desc'),
-      limit(1)
+      where('timestamp', '>=', sevenDaysAgo),
+      orderBy('timestamp', 'desc')
     );
   }, [firestore, user, recipient]);
 
   const { data: upcomingAppointments } = useCollection<Appointment>(appointmentsQuery);
   const { data: todaysMedications } = useCollection<Medication>(medicationsQuery);
   const { data: recentNutrition } = useCollection<NutritionRecord>(nutritionQuery);
+
+  const nutritionChartData = useMemoFirebase(() => {
+    if (!recentNutrition) return [];
+    
+    const dailyTotals: {[key: string]: number} = {};
+
+    recentNutrition.forEach(record => {
+      if (record.timestamp && record.quantity) {
+        const date = format(new Date(record.timestamp), 'EEE');
+        dailyTotals[date] = (dailyTotals[date] || 0) + record.quantity;
+      }
+    });
+
+    // Create data for the last 7 days, filling in missing days with 0
+    const chartData = [];
+    for (let i = 6; i >= 0; i--) {
+      const date = subDays(new Date(), i);
+      const dayKey = format(date, 'EEE');
+      chartData.push({
+        date: dayKey,
+        calories: dailyTotals[dayKey] || 0,
+      });
+    }
+    
+    return chartData;
+  }, [recentNutrition]);
 
 
   const chartConfig = {
@@ -118,13 +135,13 @@ export default function Dashboard() {
                       <Calendar className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{apt.purpose}</p>
+                      <p className="font-medium">{apt.purpose || t('appointment')}</p>
                       <p className="text-sm text-muted-foreground">
-                        {new Date(apt.timestamp).toLocaleDateString(language, {
+                        {apt.timestamp ? new Date(apt.timestamp).toLocaleDateString(language, {
                           weekday: "long",
                           month: "long",
                           day: "numeric",
-                        })}
+                        }) : ''}
                       </p>
                     </div>
                   </li>
@@ -153,7 +170,7 @@ export default function Dashboard() {
                       <Pill className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{med.name}</p>
+                      <p className="font-medium">{med.name || t('medication')}</p>
                       <p className="text-sm text-muted-foreground">
                         {med.dosage} - {med.frequency}
                       </p>
@@ -176,13 +193,13 @@ export default function Dashboard() {
           <CardContent>
             {recentNutrition && recentNutrition.length > 0 ? (
               <ul className="space-y-3">
-                {recentNutrition.map((log) => (
+                {recentNutrition.slice(0,2).map((log) => (
                   <li key={log.id} className="flex items-center gap-3">
                     <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <Utensils className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-medium">{log.foodName}</p>
+                      <p className="font-medium">{log.foodName || t('food')}</p>
                       <p className="text-sm text-muted-foreground">
                         {log.quantity} {log.unit}
                       </p>

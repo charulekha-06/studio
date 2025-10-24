@@ -22,7 +22,7 @@ import {
 import { useLanguage } from "@/context/language-context";
 import { Vaccination, CareRecipient } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, UserPlus } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -54,8 +54,34 @@ export default function VaccinationsPage() {
   
   const { data: vaccinations, isLoading } = useCollection<Vaccination>(vaccinationsQuery);
 
-  if (isLoadingRecipients || !recipient) {
+  if (isLoadingRecipients) {
     return <AppShell><div>Loading...</div></AppShell>;
+  }
+  
+  if (!recipient) {
+    return (
+      <AppShell>
+        <div className="flex h-full items-center justify-center">
+          <Card className="max-w-lg text-center">
+            <CardHeader>
+              <UserPlus className="mx-auto h-16 w-16 text-primary" />
+              <CardTitle className="mt-4 text-2xl font-headline">
+                Add a Care Recipient
+              </CardTitle>
+              <CardDescription>
+                To track vaccinations, you first need to add a care recipient to your profile.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button>
+                <UserPlus className="mr-2 h-4 w-4" />
+                Add a Care Recipient
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </AppShell>
+    );
   }
 
   return (
@@ -98,7 +124,7 @@ export default function VaccinationsPage() {
                       </TableCell>
                       <TableCell>{vac.name}</TableCell>
                       <TableCell>
-                        {new Date(vac.dateAdministered).toLocaleDateString(language, {
+                        {vac.dateAdministered && new Date(vac.dateAdministered).toLocaleDateString(language, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",

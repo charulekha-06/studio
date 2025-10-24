@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/table";
 import { useLanguage } from "@/context/language-context";
 import { Medication, CareRecipient } from "@/lib/types";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, UserPlus } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -52,8 +52,34 @@ export default function MedicationsPage() {
   
   const { data: medications, isLoading } = useCollection<Medication>(medicationsQuery);
 
-  if (isLoadingRecipients || !recipient) {
+  if (isLoadingRecipients) {
     return <AppShell><div>Loading...</div></AppShell>;
+  }
+
+  if (!recipient) {
+    return (
+      <AppShell>
+        <div className="flex h-full items-center justify-center">
+          <Card className="max-w-lg text-center">
+            <CardHeader>
+              <UserPlus className="mx-auto h-16 w-16 text-primary" />
+              <CardTitle className="mt-4 text-2xl font-headline">
+                Add a Care Recipient
+              </CardTitle>
+              <CardDescription>
+                To track medications, you first need to add a care recipient to your profile.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button>
+                <UserPlus className="mr-2 h-4 w-4" />
+                Add a Care Recipient
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </AppShell>
+    );
   }
 
   return (

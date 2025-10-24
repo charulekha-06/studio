@@ -6,6 +6,7 @@ import {
   Activity,
   Calendar,
   Pill,
+  UserPlus,
   Utensils,
 } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
@@ -29,6 +30,7 @@ import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebas
 import { collection, query, where, limit, orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { format, subDays } from "date-fns";
+import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
   const { t, language } = useLanguage();
@@ -94,7 +96,6 @@ export default function Dashboard() {
       }
     });
 
-    // Create data for the last 7 days, filling in missing days with 0
     const chartData = [];
     for (let i = 6; i >= 0; i--) {
       const date = subDays(new Date(), i);
@@ -248,8 +249,34 @@ export default function Dashboard() {
     </div>
   );
   
-  if (isLoadingRecipients || !recipient) {
+  if (isLoadingRecipients) {
     return <AppShell><div>Loading...</div></AppShell>;
+  }
+
+  if (!recipient) {
+    return (
+      <AppShell>
+        <div className="flex h-full items-center justify-center">
+          <Card className="max-w-lg text-center">
+            <CardHeader>
+              <UserPlus className="mx-auto h-16 w-16 text-primary" />
+              <CardTitle className="mt-4 text-2xl font-headline">
+                Welcome to CareNest!
+              </CardTitle>
+              <CardDescription>
+                It looks like you don't have any care recipients set up yet. Add one to start tracking their care.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button>
+                <UserPlus className="mr-2 h-4 w-4" />
+                Add a Care Recipient
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </AppShell>
+    );
   }
 
   return (

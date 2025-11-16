@@ -31,8 +31,9 @@ import { collection, query, where, limit, orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { format, subDays } from "date-fns";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 
 export default function Dashboard() {
   const { t, language } = useLanguage();
@@ -50,14 +51,10 @@ export default function Dashboard() {
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
   useEffect(() => {
-    if (!isLoadingRecipients) {
-      if (careRecipientsData && careRecipientsData.length > 0) {
-        setRecipient(careRecipientsData[0]);
-      } else {
-        router.push('/add-recipient');
-      }
+    if (careRecipientsData && careRecipientsData.length > 0) {
+      setRecipient(careRecipientsData[0]);
     }
-  }, [careRecipientsData, isLoadingRecipients, router]);
+  }, [careRecipientsData]);
 
   const appointmentsQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;
@@ -123,9 +120,43 @@ export default function Dashboard() {
       color: "hsl(var(--primary))",
     },
   };
+  
+  if (isLoadingRecipients) {
+    return <AppShell><div>Loading...</div></AppShell>;
+  }
 
-  const renderCareContent = () => (
-    <div className="grid gap-6">
+  if (!recipient) {
+    return (
+      <AppShell>
+        <div className="flex h-full items-center justify-center">
+          <Card className="max-w-lg text-center">
+            <CardHeader>
+              <UserPlus className="mx-auto h-16 w-16 text-primary" />
+              <CardTitle className="mt-4 text-2xl font-headline">
+                Add a Care Recipient
+              </CardTitle>
+              <CardDescription>
+                To get started, you first need to add a care recipient to your profile.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild>
+                <Link href="#">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Add a Care Recipient
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </AppShell>
+    );
+  }
+
+  return (
+    <AppShell>
+      <PageHeader title={t('dashboard_title').replace('{recipientName}', `${recipient.firstName} ${recipient.lastName}`)} description={t('dashboard_description')} />
+       <div className="grid gap-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -254,16 +285,6 @@ export default function Dashboard() {
         </Card>
       </div>
     </div>
-  );
-  
-  if (isLoadingRecipients || !recipient) {
-    return <AppShell><div>Loading...</div></AppShell>;
-  }
-
-  return (
-    <AppShell>
-      <PageHeader title={t('dashboard_title').replace('{recipientName}', `${recipient.firstName} ${recipient.lastName}`)} description={t('dashboard_description')} />
-      {renderCareContent()}
     </AppShell>
   );
 }

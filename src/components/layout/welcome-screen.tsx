@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Baby, PersonStanding } from 'lucide-react';
+import { Baby, PersonStanding, Users } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
@@ -67,10 +67,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
           onClick={() => handleRoleSelection('both')}
         >
           <CardHeader>
-            <div className="relative mx-auto h-24 w-24">
-               <Baby className="absolute -left-2 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
-               <PersonStanding className="absolute -right-2 top-0 h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
-            </div>
+            <Users className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
           </CardHeader>
           <CardContent>
             <CardTitle className="text-2xl font-headline text-gray-700">{t('infant_and_senior_card_title')}</CardTitle>

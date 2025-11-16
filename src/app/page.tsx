@@ -9,7 +9,7 @@ import { LanguageSelectionScreen } from "@/components/layout/language-selection-
 import { useUser } from "@/firebase";
 import Loading from "./loading";
 
-type OnboardingStep = "splash" | "language" | "role";
+type OnboardingStep = "splash" | "language" | "welcome";
 
 export default function Home() {
   const [step, setStep] = useState<OnboardingStep>("splash");
@@ -36,10 +36,11 @@ export default function Home() {
   }, [isUserLoading, user, router]);
 
   const handleLanguageSelected = () => {
-    setStep("role");
+    setStep("welcome");
   };
 
-  const handleSelectRole = (selectedRole: "infant" | "senior" | "both") => {
+  const handleSelectRole = () => {
+    // After role selection, user proceeds to log in.
     router.push(`/login`);
   };
   
@@ -51,7 +52,7 @@ export default function Home() {
     return <LanguageSelectionScreen onLanguageSelected={handleLanguageSelected} />;
   }
 
-  if (step === "role") {
+  if (step === "welcome") {
     return <WelcomeScreen onSelectRole={handleSelectRole} />;
   }
 

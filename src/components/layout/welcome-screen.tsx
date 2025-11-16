@@ -8,15 +8,11 @@ import { Logo } from '../icons/logo';
 import { useLanguage } from '@/context/language-context';
 
 interface WelcomeScreenProps {
-  onSelectRole: (role: 'infant' | 'senior' | 'both') => void;
+  onSelectRole: () => void;
 }
 
 export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
   const { t } = useLanguage();
-
-  const handleRoleSelection = (role: 'infant' | 'senior' | 'both') => {
-    onSelectRole(role);
-  };
 
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-50 p-4 md:py-12">
@@ -30,7 +26,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.2s' }}
-          onClick={() => handleRoleSelection('infant')}
+          onClick={() => onSelectRole()}
         >
           <CardHeader>
             <Baby className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
@@ -47,7 +43,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.4s' }}
-          onClick={() => handleRoleSelection('senior')}
+          onClick={() => onSelectRole()}
         >
           <CardHeader>
             <PersonStanding className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
@@ -64,7 +60,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.6s' }}
-          onClick={() => handleRoleSelection('both')}
+          onClick={() => onSelectRole()}
         >
           <CardHeader>
             <Users className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />

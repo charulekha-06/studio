@@ -53,8 +53,11 @@ export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(true);
 
   useEffect(() => {
+    // This effect will run once the user state is determined.
+    // If a user exists, they have completed the initial login/signup
+    // and should be on a page other than login.
     if (!isUserLoading && user) {
-      router.push(`/dashboard`);
+      router.push('/dashboard');
     }
   }, [user, isUserLoading, router]);
 
@@ -78,7 +81,7 @@ export default function LoginPage() {
         const newUser = userCredential.user;
         // Create a corresponding caregiver document in Firestore
         const caregiverRef = doc(firestore, 'caregivers', newUser.uid);
-        setDocumentNonBlocking(caregiverRef, { 
+        await setDocumentNonBlocking(caregiverRef, { 
           id: newUser.uid,
           email: newUser.email,
           firstName: '',
@@ -88,7 +91,8 @@ export default function LoginPage() {
       } else {
         await signInWithEmailAndPassword(auth, data.email, data.password);
       }
-      // User signed in/up successfully. The useEffect will redirect.
+      // After sign-in or sign-up, redirect to add a recipient.
+      router.push('/add-recipient');
     } catch (error: any) {
       setAuthError(error.message);
     } finally {
@@ -96,7 +100,7 @@ export default function LoginPage() {
     }
   };
 
-  if (isUserLoading) {
+  if (isUserLoading || user) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />

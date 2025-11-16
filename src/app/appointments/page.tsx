@@ -26,6 +26,7 @@ import { useLanguage } from "@/context/language-context";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function AppointmentsPage() {
   const { t, language } = useLanguage();
@@ -73,9 +74,11 @@ export default function AppointmentsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Add a Care Recipient
+              <Button asChild>
+                <Link href="/add-recipient">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Add a Care Recipient
+                </Link>
               </Button>
             </CardContent>
           </Card>

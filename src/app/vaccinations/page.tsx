@@ -26,6 +26,7 @@ import { PlusCircle, UserPlus } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function VaccinationsPage() {
   const { t, language } = useLanguage();
@@ -73,9 +74,11 @@ export default function VaccinationsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Add a Care Recipient
+              <Button asChild>
+                <Link href="/add-recipient">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Add a Care Recipient
+                </Link>
               </Button>
             </CardContent>
           </Card>

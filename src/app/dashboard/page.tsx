@@ -31,11 +31,14 @@ import { collection, query, where, limit, orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { format, subDays } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Dashboard() {
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
+  const router = useRouter();
 
   const [recipient, setRecipient] = useState<CareRecipient | null>(null);
 
@@ -47,10 +50,14 @@ export default function Dashboard() {
   const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
   useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      setRecipient(careRecipientsData[0]);
+    if (!isLoadingRecipients) {
+      if (careRecipientsData && careRecipientsData.length > 0) {
+        setRecipient(careRecipientsData[0]);
+      } else {
+        router.push('/add-recipient');
+      }
     }
-  }, [careRecipientsData]);
+  }, [careRecipientsData, isLoadingRecipients, router]);
 
   const appointmentsQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;
@@ -249,34 +256,8 @@ export default function Dashboard() {
     </div>
   );
   
-  if (isLoadingRecipients) {
+  if (isLoadingRecipients || !recipient) {
     return <AppShell><div>Loading...</div></AppShell>;
-  }
-
-  if (!recipient) {
-    return (
-      <AppShell>
-        <div className="flex h-full items-center justify-center">
-          <Card className="max-w-lg text-center">
-            <CardHeader>
-              <UserPlus className="mx-auto h-16 w-16 text-primary" />
-              <CardTitle className="mt-4 text-2xl font-headline">
-                Welcome to CareNest!
-              </CardTitle>
-              <CardDescription>
-                It looks like you don't have any care recipients set up yet. Add one to start tracking their care.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Add a Care Recipient
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </AppShell>
-    );
   }
 
   return (

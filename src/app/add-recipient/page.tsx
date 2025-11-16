@@ -27,7 +27,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
-import { collection }_from 'firebase/firestore';
+import { collection } from 'firebase/firestore';
 
 const formSchema = z.object({
   firstName: z.string().min(1, 'First name is required.'),

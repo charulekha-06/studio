@@ -22,7 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useFirestore, useUser, setDocumentNonBlocking } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
@@ -32,6 +32,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
 
 const formSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -42,6 +43,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function LoginPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
 
@@ -66,16 +68,26 @@ export default function LoginPage() {
   const { t } = useLanguage();
 
   const handleSubmit = async (data: FormValues) => {
-    if (!auth) return;
+    if (!auth || !firestore) return;
     setIsSubmitting(true);
     setAuthError(null);
     try {
       if (isSignUp) {
-        await createUserWithEmailAndPassword(auth, data.email, data.password);
+        const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+        const newUser = userCredential.user;
+        // Create a corresponding caregiver document in Firestore
+        const caregiverRef = doc(firestore, 'caregivers', newUser.uid);
+        setDocumentNonBlocking(caregiverRef, { 
+          id: newUser.uid,
+          email: newUser.email,
+          firstName: '',
+          lastName: '',
+          phone: '',
+         }, { merge: true });
       } else {
         await signInWithEmailAndPassword(auth, data.email, data.password);
       }
-      // User signed in successfully. The useEffect will redirect.
+      // User signed in/up successfully. The useEffect will redirect.
     } catch (error: any) {
       setAuthError(error.message);
     } finally {

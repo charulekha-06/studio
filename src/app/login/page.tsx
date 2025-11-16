@@ -92,7 +92,7 @@ export default function LoginPage() {
         await signInWithEmailAndPassword(auth, data.email, data.password);
       }
       // After sign-in or sign-up, redirect to add a recipient.
-      router.push('/add-recipient');
+      router.push('/dashboard');
     } catch (error: any) {
       setAuthError(error.message);
     } finally {

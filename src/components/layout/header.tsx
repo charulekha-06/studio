@@ -17,7 +17,7 @@ import {
   DropdownMenuRadioItem
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { LogOut, User, Users, Check, PlusCircle } from "lucide-react";
+import { LogOut, User, Users, Check, PlusCircle, Edit } from "lucide-react";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { useAuth, useDoc, useFirestore, useUser, useMemoFirebase } from "@/firebase";
@@ -85,6 +85,12 @@ export function Header() {
               )}
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
+             <DropdownMenuItem asChild>
+               <Link href="/edit-recipient">
+                <Edit className="mr-2 h-4 w-4" />
+                <span>Edit Selected Recipient</span>
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem asChild>
                <Link href="/add-recipient">
                 <PlusCircle className="mr-2 h-4 w-4" />

@@ -83,10 +83,10 @@ export default function ProfilePage() {
         lastName: caregiverData.lastName || '',
         email: caregiverData.email || '',
         phone: caregiverData.phone || '',
-        age: caregiverData.age,
-        gender: caregiverData.gender,
+        age: caregiverData.age || undefined,
+        gender: caregiverData.gender || undefined,
         relationshipStatus: caregiverData.relationshipStatus || '',
-        numberOfKids: caregiverData.numberOfKids,
+        numberOfKids: caregiverData.numberOfKids || undefined,
       });
     }
   }, [caregiverData, form]);
@@ -191,7 +191,7 @@ export default function ProfilePage() {
                   <FormItem>
                     <FormLabel>Phone Number</FormLabel>
                     <FormControl>
-                      <Input type="tel" placeholder="(123) 456-7890" {...field} />
+                      <Input type="tel" placeholder="(123) 456-7890" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -206,7 +206,7 @@ export default function ProfilePage() {
                     <FormItem>
                       <FormLabel>Age</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="30" {...field} />
+                        <Input type="number" placeholder="30" {...field} value={field.value ?? ''} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -221,7 +221,7 @@ export default function ProfilePage() {
                       <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value ?? ''}
                         className="flex space-x-4 pt-2"
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
@@ -258,7 +258,7 @@ export default function ProfilePage() {
                       <FormItem>
                         <FormLabel>Relationship Status</FormLabel>
                         <FormControl>
-                          <Input placeholder="Married" {...field} />
+                          <Input placeholder="Married" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -271,7 +271,7 @@ export default function ProfilePage() {
                       <FormItem>
                         <FormLabel>Number of Kids</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="2" {...field} />
+                          <Input type="number" placeholder="2" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -301,5 +301,3 @@ export default function ProfilePage() {
     </AppShell>
   );
 }
-
-    

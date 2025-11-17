@@ -141,7 +141,7 @@ export default function Dashboard() {
             </CardHeader>
             <CardContent>
               <Button asChild>
-                <Link href="#">
+                <Link href="/add-recipient">
                   <UserPlus className="mr-2 h-4 w-4" />
                   Add a Care Recipient
                 </Link>

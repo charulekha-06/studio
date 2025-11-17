@@ -6,6 +6,9 @@ export type CareRecipient = {
   isInfant: boolean;
   dateOfBirth: string;
   caregiverId: string;
+  gender?: 'male' | 'female' | 'other';
+  weight?: number;
+  height?: number;
 };
 
 export type Appointment = {

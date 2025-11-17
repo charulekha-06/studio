@@ -6,6 +6,7 @@ import {
   Activity,
   Calendar,
   Pill,
+  Plus,
   UserPlus,
   Utensils,
 } from "lucide-react";
@@ -33,6 +34,7 @@ import { format, subDays } from "date-fns";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AddAppointmentDialog } from "../appointments/add-appointment-dialog";
 
 
 export default function Dashboard() {
@@ -163,7 +165,14 @@ export default function Dashboard() {
             <CardTitle className="text-sm font-medium">
               {t('upcoming_appointments')}
             </CardTitle>
+            <div className="flex items-center gap-2">
+            <AddAppointmentDialog recipient={recipient}>
+              <Button variant="ghost" size="icon" className="h-6 w-6">
+                <Plus className="h-4 w-4" />
+              </Button>
+            </AddAppointmentDialog>
             <Calendar className="h-4 w-4 text-muted-foreground" />
+            </div>
           </CardHeader>
           <CardContent>
             {upcomingAppointments && upcomingAppointments.length > 0 ? (

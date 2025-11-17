@@ -27,6 +27,7 @@ import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebas
 import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AddAppointmentDialog } from "./add-appointment-dialog";
 
 export default function AppointmentsPage() {
   const { t, language } = useLanguage();
@@ -95,10 +96,12 @@ export default function AppointmentsPage() {
           title={t('appointments_title')}
           description={t('appointments_description')}
         >
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            {t('schedule_new')}
-          </Button>
+          <AddAppointmentDialog recipient={recipient}>
+            <Button>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              {t('schedule_new')}
+            </Button>
+          </AddAppointmentDialog>
         </PageHeader>
         <Card>
           <CardHeader>
@@ -130,10 +133,12 @@ export default function AppointmentsPage() {
                       <TableCell>{apt.purpose}</TableCell>
                       <TableCell>{apt.provider}</TableCell>
                       <TableCell>
-                        {apt.timestamp && new Date(apt.timestamp).toLocaleDateString(language, {
+                        {apt.timestamp && new Date(apt.timestamp).toLocaleString(language, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
+                          hour: '2-digit',
+                          minute: '2-digit',
                         })}
                       </TableCell>
                       <TableCell>

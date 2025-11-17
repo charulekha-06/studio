@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Baby, PersonStanding, Users } from 'lucide-react';
+import { Baby, PersonStanding } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Logo } from '../icons/logo';
@@ -22,7 +22,7 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
         <p className="mt-2 text-xl text-gray-500">{t('welcome_subtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
         <Card
           className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
           style={{ animationDelay: '0.2s' }}
@@ -57,22 +57,6 @@ export function WelcomeScreen({ onSelectRole }: WelcomeScreenProps) {
           </CardContent>
         </Card>
         
-        <Card
-          className="group text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-slide-up-fade-in"
-          style={{ animationDelay: '0.6s' }}
-          onClick={() => onSelectRole()}
-        >
-          <CardHeader>
-            <Users className="mx-auto h-24 w-24 text-secondary group-hover:text-primary transition-colors" />
-          </CardHeader>
-          <CardContent>
-            <CardTitle className="text-2xl font-headline text-gray-700">{t('infant_and_senior_card_title')}</CardTitle>
-            <CardDescription className="mt-2">{t('infant_and_senior_card_description')}</CardDescription>
-            <Button variant="ghost" className="mt-4 text-primary">
-              {t('get_started')}
-            </Button>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

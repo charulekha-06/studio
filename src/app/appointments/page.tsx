@@ -28,6 +28,7 @@ import { collection, query, limit } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AddAppointmentDialog } from "./add-appointment-dialog";
+import { EditAppointmentDialog } from "./edit-appointment-dialog";
 
 export default function AppointmentsPage() {
   const { t, language } = useLanguage();
@@ -119,11 +120,12 @@ export default function AppointmentsPage() {
                   <TableHead>{t('doctor')}</TableHead>
                   <TableHead>{t('date')}</TableHead>
                   <TableHead>{t('status')}</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
-                  <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center">Loading...</TableCell></TableRow>
                 ) : (
                   appointments && appointments.map((apt) => (
                     <TableRow key={apt.id}>
@@ -152,6 +154,13 @@ export default function AppointmentsPage() {
                         >
                           {apt.notes}
                         </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <EditAppointmentDialog recipient={recipient} appointment={apt}>
+                          <Button variant="ghost" size="sm">
+                            Edit
+                          </Button>
+                        </EditAppointmentDialog>
                       </TableCell>
                     </TableRow>
                   ))

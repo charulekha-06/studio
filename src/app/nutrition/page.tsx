@@ -22,29 +22,16 @@ import { useLanguage } from "@/context/language-context";
 import { NutritionRecord, CareRecipient } from "@/lib/types";
 import { PlusCircle, UserPlus } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
-import { collection, query, limit } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { collection, query } from "firebase/firestore";
 import Link from "next/link";
+import { useRecipient } from "@/context/recipient-context";
 
 export default function NutritionPage() {
   const { t, language } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
   
-  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
-
-  const careRecipientsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user]);
-
-  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
-
-  useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      setRecipient(careRecipientsData[0]);
-    }
-  }, [careRecipientsData]);
+  const { selectedRecipient: recipient, isLoading: isLoadingRecipients } = useRecipient();
 
   const nutritionQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;

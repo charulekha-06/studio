@@ -22,29 +22,17 @@ import { useLanguage } from "@/context/language-context";
 import { Medication, CareRecipient } from "@/lib/types";
 import { PlusCircle, UserPlus } from "lucide-react";
 import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
-import { collection, query, limit } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { collection, query } from "firebase/firestore";
 import Link from "next/link";
+import { useRecipient } from "@/context/recipient-context";
 
 export default function MedicationsPage() {
   const { t } = useLanguage();
   const { user } = useUser();
   const firestore = useFirestore();
   
-  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
+  const { selectedRecipient: recipient, isLoading: isLoadingRecipients } = useRecipient();
 
-  const careRecipientsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user]);
-
-  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
-
-  useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      setRecipient(careRecipientsData[0]);
-    }
-  }, [careRecipientsData]);
 
   const medicationsQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;

@@ -9,9 +9,15 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { LogOut, User } from "lucide-react";
+import { LogOut, User, Users, Check, PlusCircle } from "lucide-react";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { useAuth, useDoc, useFirestore, useUser, useMemoFirebase } from "@/firebase";
@@ -19,6 +25,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { doc } from 'firebase/firestore';
 import { Caregiver } from "@/lib/types";
+import { useRecipient } from "@/context/recipient-context";
 
 export function Header() {
   const { t } = useLanguage();
@@ -26,6 +33,7 @@ export function Header() {
   const { user } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
+  const { recipients, selectedRecipient, setSelectedRecipient, isLoading: isLoadingRecipients } = useRecipient();
 
   const caregiverDocRef = useMemoFirebase(() => {
     if (!user) return null;
@@ -51,7 +59,44 @@ export function Header() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
       <SidebarTrigger className="md:hidden" />
+      
+      {user && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="shrink-0">
+              <Users className="mr-2 h-4 w-4" />
+              <span className="truncate max-w-40">
+                {selectedRecipient ? `${selectedRecipient.firstName} ${selectedRecipient.lastName}` : "Select Recipient"}
+              </span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-64" align="start">
+            <DropdownMenuLabel>Select a Care Recipient</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup value={selectedRecipient?.id} onValueChange={(id) => setSelectedRecipient(recipients.find(r => r.id === id) || null)}>
+              {isLoadingRecipients ? (
+                <DropdownMenuItem disabled>Loading...</DropdownMenuItem>
+              ) : (
+                recipients.map(recipient => (
+                  <DropdownMenuRadioItem key={recipient.id} value={recipient.id}>
+                     {`${recipient.firstName} ${recipient.lastName}`}
+                  </DropdownMenuRadioItem>
+                ))
+              )}
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+               <Link href="/add-recipient">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                <span>Add New Recipient</span>
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+
       <div className="flex-1" />
+
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button

@@ -36,6 +36,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AddAppointmentDialog } from "../appointments/add-appointment-dialog";
 import { AppointmentReminder } from "../appointments/appointment-reminder";
+import { useRecipient } from "@/context/recipient-context";
 
 
 export default function Dashboard() {
@@ -44,20 +45,7 @@ export default function Dashboard() {
   const firestore = useFirestore();
   const router = useRouter();
 
-  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
-
-  const careRecipientsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user]);
-
-  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
-
-  useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      setRecipient(careRecipientsData[0]);
-    }
-  }, [careRecipientsData]);
+  const { selectedRecipient: recipient, isLoading: isLoadingRecipients } = useRecipient();
 
   const appointmentsQuery = useMemoFirebase(() => {
     if (!user || !recipient) return null;

@@ -5,9 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
 import { PreMadeRecipe, CareRecipient } from "@/lib/types";
-import { useEffect, useState } from "react";
-import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
-import { collection, query, limit } from "firebase/firestore";
+import { useRecipient } from "@/context/recipient-context";
 
 // This will be replaced by Firestore data in a future step.
 const preMadeRecipes: PreMadeRecipe[] = [
@@ -53,22 +51,7 @@ const preMadeRecipes: PreMadeRecipe[] = [
 
 export function PreMadeRecipes() {
   const { t } = useLanguage();
-  const { user } = useUser();
-  const firestore = useFirestore();
-  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
-
-  const careRecipientsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user]);
-
-  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
-
-  useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      setRecipient(careRecipientsData[0]);
-    }
-  }, [careRecipientsData]);
+  const { selectedRecipient: recipient, isLoading: isLoadingRecipients } = useRecipient();
 
   if (isLoadingRecipients || !recipient) {
     return <div>Loading...</div>;

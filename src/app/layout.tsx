@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { LanguageProvider } from "@/context/language-context";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
+import { RecipientProvider } from "@/context/recipient-context";
 
 export const metadata: Metadata = {
   title: "CareNest",
@@ -29,7 +30,9 @@ export default function RootLayout({
       >
         <FirebaseClientProvider>
           <LanguageProvider>
-            {children}
+            <RecipientProvider>
+              {children}
+            </RecipientProvider>
           </LanguageProvider>
         </FirebaseClientProvider>
         <Toaster />

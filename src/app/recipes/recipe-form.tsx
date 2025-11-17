@@ -38,9 +38,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useLanguage } from "@/context/language-context";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebase";
-import { CareRecipient } from "@/lib/types";
-import { collection, query, limit } from "firebase/firestore";
+import { useRecipient } from "@/context/recipient-context";
 
 export const recipeSchema = z.object({
   patientType: z.enum(["infant", "senior"]),
@@ -52,16 +50,8 @@ export function RecipeForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { user } = useUser();
-  const firestore = useFirestore();
-  const [recipient, setRecipient] = useState<CareRecipient | null>(null);
+  const { selectedRecipient: recipient, isLoading: isLoadingRecipients } = useRecipient();
 
-  const careRecipientsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(collection(firestore, `caregivers/${user.uid}/careRecipients`), limit(1));
-  }, [firestore, user]);
-
-  const { data: careRecipientsData, isLoading: isLoadingRecipients } = useCollection<CareRecipient>(careRecipientsQuery);
 
    const form = useForm<z.infer<typeof recipeSchema>>({
     resolver: zodResolver(recipeSchema),
@@ -72,12 +62,10 @@ export function RecipeForm() {
   });
 
   useEffect(() => {
-    if (careRecipientsData && careRecipientsData.length > 0) {
-      const currentRecipient = careRecipientsData[0];
-      setRecipient(currentRecipient);
-      form.setValue("patientType", currentRecipient.isInfant ? "infant" : "senior");
+    if (recipient) {
+      form.setValue("patientType", recipient.isInfant ? "infant" : "senior");
     }
-  }, [careRecipientsData, form]);
+  }, [recipient, form]);
 
   async function onSubmit(values: z.infer<typeof recipeSchema>) {
     setIsLoading(true);
@@ -118,7 +106,7 @@ export function RecipeForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('patient_type')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('select_patient_type')} />

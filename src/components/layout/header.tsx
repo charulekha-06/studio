@@ -14,9 +14,23 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { LogOut, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/firebase";
+import { useRouter } from "next/navigation";
 
 export function Header() {
   const { t } = useLanguage();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await auth.signOut();
+      router.push("/");
+    } catch (error) {
+      console.error("Error signing out: ", error);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
       <SidebarTrigger className="md:hidden" />
@@ -38,7 +52,7 @@ export function Header() {
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none">{t('header_care_giver')}</p>
               <p className="text-xs leading-none text-muted-foreground">
-                care.giver@example.com
+                {auth.currentUser?.email}
               </p>
             </div>
           </DropdownMenuLabel>
@@ -48,7 +62,7 @@ export function Header() {
             <span>{t('header_profile')}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleLogout}>
             <LogOut className="mr-2 h-4 w-4" />
             <span>{t('header_log_out')}</span>
           </DropdownMenuItem>

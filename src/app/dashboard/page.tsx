@@ -37,6 +37,7 @@ import { useRouter } from "next/navigation";
 import { AddAppointmentDialog } from "../appointments/add-appointment-dialog";
 import { AppointmentReminder } from "../appointments/appointment-reminder";
 import { useRecipient } from "@/context/recipient-context";
+import { AddMedicationDialog } from "../medications/add-medication-dialog";
 
 
 export default function Dashboard() {
@@ -199,7 +200,14 @@ export default function Dashboard() {
             <CardTitle className="text-sm font-medium">
               {t('todays_medications')}
             </CardTitle>
-            <Pill className="h-4 w-4 text-muted-foreground" />
+             <div className="flex items-center gap-2">
+              <AddMedicationDialog recipient={recipient}>
+                <Button variant="ghost" size="icon" className="h-6 w-6">
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </AddMedicationDialog>
+              <Pill className="h-4 w-4 text-muted-foreground" />
+            </div>
           </CardHeader>
           <CardContent>
             {todaysMedications && todaysMedications.length > 0 ? (

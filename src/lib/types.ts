@@ -1,4 +1,17 @@
 
+
+export type Caregiver = {
+  id: string;
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  age?: number;
+  gender?: 'male' | 'female' | 'other';
+  relationshipStatus?: string;
+  numberOfKids?: number;
+};
+
 export type CareRecipient = {
   id: string;
   firstName: string;
@@ -59,3 +72,5 @@ export type PreMadeRecipe = {
   suitabilityKey: string;
   patientType: "infant" | "senior";
 };
+
+    

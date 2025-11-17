@@ -16,6 +16,7 @@ import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export function Header() {
   const { t } = useLanguage();
@@ -24,7 +25,9 @@ export function Header() {
 
   const handleLogout = async () => {
     try {
-      await auth.signOut();
+      if (auth) {
+        await auth.signOut();
+      }
       router.push("/");
     } catch (error) {
       console.error("Error signing out: ", error);
@@ -52,14 +55,16 @@ export function Header() {
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none">{t('header_care_giver')}</p>
               <p className="text-xs leading-none text-muted-foreground">
-                {auth.currentUser?.email}
+                {auth?.currentUser?.email}
               </p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <User className="mr-2 h-4 w-4" />
-            <span>{t('header_profile')}</span>
+          <DropdownMenuItem asChild>
+            <Link href="/profile">
+              <User className="mr-2 h-4 w-4" />
+              <span>{t('header_profile')}</span>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout}>
@@ -71,3 +76,5 @@ export function Header() {
     </header>
   );
 }
+
+    

@@ -144,10 +144,12 @@ export default function Dashboard() {
     );
   }
 
+  const recipientFullName = `${recipient.firstName} ${recipient.lastName}`;
+
   return (
     <AppShell>
       {recipient?.isInfant && <AppointmentReminder recipient={recipient} />}
-      <PageHeader title={t('dashboard_title').replace('{recipientName}', `${recipient.firstName} ${recipient.lastName}`)} description={t('dashboard_description')} />
+      <PageHeader title={t('dashboard_title').replace('{recipientName}', recipientFullName)} description={t('dashboard_description')} />
        <div className="grid gap-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card>

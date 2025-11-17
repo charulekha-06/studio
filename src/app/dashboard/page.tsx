@@ -38,6 +38,7 @@ import { AddAppointmentDialog } from "../appointments/add-appointment-dialog";
 import { AppointmentReminder } from "../appointments/appointment-reminder";
 import { useRecipient } from "@/context/recipient-context";
 import { AddMedicationDialog } from "../medications/add-medication-dialog";
+import { MedicationReminder } from "../medications/medication-reminder";
 
 
 export default function Dashboard() {
@@ -150,6 +151,7 @@ export default function Dashboard() {
   return (
     <AppShell>
       {recipient?.isInfant && <AppointmentReminder recipient={recipient} />}
+      {recipient && <MedicationReminder recipient={recipient} />}
       <PageHeader title={t('dashboard_title').replace('{recipientName}', recipientFullName)} description={t('dashboard_description')} />
        <div className="grid gap-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -14,14 +14,25 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { LogOut, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
-import { useAuth } from "@/firebase";
+import { useAuth, useDoc, useFirestore, useUser, useMemoFirebase } from "@/firebase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { doc } from 'firebase/firestore';
+import { Caregiver } from "@/lib/types";
 
 export function Header() {
   const { t } = useLanguage();
   const auth = useAuth();
+  const { user } = useUser();
+  const firestore = useFirestore();
   const router = useRouter();
+
+  const caregiverDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'caregivers', user.uid);
+  }, [firestore, user]);
+
+  const { data: caregiverData } = useDoc<Caregiver>(caregiverDocRef);
 
   const handleLogout = async () => {
     try {
@@ -33,6 +44,9 @@ export function Header() {
       console.error("Error signing out: ", error);
     }
   };
+
+  const displayName = caregiverData?.firstName ? `${caregiverData.firstName} ${caregiverData.lastName || ''}`.trim() : t('header_care_giver');
+  const fallback = displayName.split(' ').map(n => n[0]).join('');
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
@@ -46,14 +60,14 @@ export function Header() {
           >
             <Avatar className="h-9 w-9">
               <AvatarImage src="https://picsum.photos/seed/user/100/100" data-ai-hint="person face" />
-              <AvatarFallback>CG</AvatarFallback>
+              <AvatarFallback>{fallback}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">{t('header_care_giver')}</p>
+              <p className="text-sm font-medium leading-none">{displayName}</p>
               <p className="text-xs leading-none text-muted-foreground">
                 {auth?.currentUser?.email}
               </p>
@@ -76,5 +90,3 @@ export function Header() {
     </header>
   );
 }
-
-    

@@ -25,6 +25,7 @@ import { useCollection, useFirestore, useUser, useMemoFirebase } from "@/firebas
 import { collection, query } from "firebase/firestore";
 import Link from "next/link";
 import { useRecipient } from "@/context/recipient-context";
+import { AddMedicationDialog } from "./add-medication-dialog";
 
 export default function MedicationsPage() {
   const { t } = useLanguage();
@@ -80,10 +81,12 @@ export default function MedicationsPage() {
           title={t('medications_title')}
           description={t('medications_description')}
         >
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            {t('add_medication')}
-          </Button>
+          <AddMedicationDialog recipient={recipient}>
+            <Button>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              {t('add_medication')}
+            </Button>
+          </AddMedicationDialog>
         </PageHeader>
         <Card>
           <CardHeader>

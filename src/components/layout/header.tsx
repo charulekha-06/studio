@@ -46,7 +46,7 @@ export function Header() {
   };
 
   const displayName = caregiverData?.firstName ? `${caregiverData.firstName} ${caregiverData.lastName || ''}`.trim() : t('header_care_giver');
-  const fallback = displayName.charAt(0).toUpperCase();
+  const fallback = caregiverData?.firstName ? caregiverData.firstName.charAt(0).toUpperCase() : displayName.charAt(0).toUpperCase();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">

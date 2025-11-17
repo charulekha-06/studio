@@ -87,7 +87,7 @@ export default function LoginPage() {
           firstName: '',
           lastName: '',
           phone: '',
-         }, { merge: true });
+         });
       } else {
         await signInWithEmailAndPassword(auth, data.email, data.password);
       }

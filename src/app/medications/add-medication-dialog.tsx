@@ -31,12 +31,14 @@ import { useLanguage } from '@/context/language-context';
 import { CareRecipient } from '@/lib/types';
 import { collection } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const medicationFormSchema = z.object({
   name: z.string().min(1, 'Medication name is required.'),
   dosage: z.string().min(1, 'Dosage is required.'),
   route: z.string().min(1, 'Route is required.'),
   frequency: z.string().min(1, 'Frequency is required.'),
+  timeOfDay: z.enum(['Day', 'Night', 'Any']).default('Any'),
 });
 
 type MedicationFormValues = z.infer<typeof medicationFormSchema>;
@@ -63,6 +65,7 @@ export function AddMedicationDialog({ children, recipient }: AddMedicationDialog
       dosage: '',
       route: '',
       frequency: '',
+      timeOfDay: 'Any',
     },
   });
 
@@ -123,32 +126,34 @@ export function AddMedicationDialog({ children, recipient }: AddMedicationDialog
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="dosage"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Dosage</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., 400 IU" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-             <FormField
-              control={form.control}
-              name="route"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Route</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., Oral" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="dosage"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Dosage</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., 400 IU" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="route"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Route</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Oral" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
               control={form.control}
               name="frequency"
@@ -162,6 +167,44 @@ export function AddMedicationDialog({ children, recipient }: AddMedicationDialog
                 </FormItem>
               )}
             />
+
+            <FormField
+              control={form.control}
+              name="timeOfDay"
+              render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormLabel>Time of Day</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex items-center space-x-4"
+                    >
+                      <FormItem className="flex items-center space-x-2">
+                        <FormControl>
+                          <RadioGroupItem value="Day" />
+                        </FormControl>
+                        <FormLabel className="font-normal">Day</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2">
+                        <FormControl>
+                          <RadioGroupItem value="Night" />
+                        </FormControl>
+                        <FormLabel className="font-normal">Night</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2">
+                        <FormControl>
+                          <RadioGroupItem value="Any" />
+                        </FormControl>
+                        <FormLabel className="font-normal">Any</FormLabel>
+                      </FormItem>
+                    </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
 
             {formError && (
               <p className="text-sm font-medium text-destructive">

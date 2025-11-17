@@ -42,6 +42,7 @@ export type Medication = {
   dosage?: string;
   frequency?: string;
   route?: string;
+  timeOfDay?: 'Day' | 'Night' | 'Any';
   notes?: string;
 };
 

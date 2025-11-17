@@ -183,6 +183,11 @@
           "type": "string",
           "description": "Route of administration (e.g., oral, injection)."
         },
+        "timeOfDay": {
+          "type": "string",
+          "description": "Time of day to administer the medication.",
+          "enum": ["Day", "Night", "Any"]
+        },
         "notes": {
           "type": "string",
           "description": "Additional notes about the medication."

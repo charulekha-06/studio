@@ -26,6 +26,7 @@ import { collection, query } from "firebase/firestore";
 import Link from "next/link";
 import { useRecipient } from "@/context/recipient-context";
 import { AddMedicationDialog } from "./add-medication-dialog";
+import { EditMedicationDialog } from "./edit-medication-dialog";
 
 export default function MedicationsPage() {
   const { t } = useLanguage();
@@ -103,12 +104,14 @@ export default function MedicationsPage() {
                   <TableHead>{t('medication')}</TableHead>
                   <TableHead>{t('dosage')}</TableHead>
                   <TableHead>{t('route')}</TableHead>
+                  <TableHead>Time of Day</TableHead>
                   <TableHead>{t('frequency')}</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
-                  <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={7} className="text-center">Loading...</TableCell></TableRow>
                 ) : (
                   medications && medications.map((med) => (
                     <TableRow key={med.id}>
@@ -118,7 +121,15 @@ export default function MedicationsPage() {
                       <TableCell>{med.name}</TableCell>
                       <TableCell>{med.dosage}</TableCell>
                       <TableCell>{med.route}</TableCell>
+                      <TableCell>{med.timeOfDay}</TableCell>
                       <TableCell>{med.frequency}</TableCell>
+                      <TableCell className="text-right">
+                        <EditMedicationDialog recipient={recipient} medication={med}>
+                          <Button variant="ghost" size="sm">
+                            Edit
+                          </Button>
+                        </EditMedicationDialog>
+                      </TableCell>
                     </TableRow>
                   ))
                 )}

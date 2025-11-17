@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Caregiver": {
@@ -42,6 +43,10 @@
         "numberOfKids": {
           "type": "number",
           "description": "Number of kids the caregiver has."
+        },
+        "relationshipToInfant": {
+          "type": "string",
+          "description": "The caregiver's relationship to the infant (e.g., Mother, Father)."
         }
       },
       "required": [
@@ -485,5 +490,3 @@
     "reasoning": "The Firestore data structure is designed to support the CareNest application's core features, focusing on unified care management for infants and seniors. The structure prioritizes authorization independence and ease of debugging through denormalization and structural segregation.  \n\n*   **Caregivers and Care Recipients:** The top-level collection is `/caregivers/{caregiverId}`.  Each caregiver document contains the profile information. Care recipients are stored as subcollections under each caregiver `/caregivers/{caregiverId}/careRecipients/{careRecipientId}`. This hierarchical structure directly reflects the Caregiver 1:N CareRecipient relationship, ensuring clear ownership and simplified security rules based on path-based ownership. The `caregiverId` is also stored within the CareRecipient document itself, enabling efficient queries for all care recipients associated with a specific caregiver.\n*   **Care Records:** Nutrition records, medications, appointments, vaccinations, and recommendations are managed as subcollections under each `/caregivers/{caregiverId}/careRecipients/{careRecipientId}`. The structure `/caregivers/{caregiverId}/careRecipients/{careRecipientId}/nutritionRecords/{nutritionRecordId}`, `/caregivers/{caregiverId}/careRecipients/{careRecipientId}/medications/{medicationId}`, `/caregivers/{caregiverId}/careRecipients/{careRecipientId}/appointments/{appointmentId}`, `/caregivers/{caregiverId}/careRecipients/{careRecipientId}/vaccinations/{vaccinationId}`, and `/caregivers/{caregiverId}/careRecipients/{careRecipientId}/recommendations/{recommendationId}` enables atomic operations related to a specific care recipient and simplifies security rules based on ownership.\n\nThis design promotes **Authorization Independence** by avoiding the need for `get()` calls in security rules to validate authorization. Path-based ownership (`/caregivers/{caregiverId}/...`) is used to define the owner of the documents and subcollections, ensuring that access control can be enforced based on the document path. It also makes it easier to query and manage data, since related information is grouped together under the respective caregiver and care recipient.  This supports simple, robust, and easily debuggable security rules. Since there are no collaboration or shared documents, a simple path-based approach will suffice."
   }
 }
-
-    

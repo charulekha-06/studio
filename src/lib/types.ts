@@ -10,6 +10,7 @@ export type Caregiver = {
   gender?: 'male' | 'female' | 'other';
   relationshipStatus?: string;
   numberOfKids?: number;
+  relationshipToInfant?: string;
 };
 
 export type CareRecipient = {

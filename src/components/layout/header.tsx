@@ -1,5 +1,5 @@
 
-"use client";
+'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -46,7 +46,7 @@ export function Header() {
   };
 
   const displayName = caregiverData?.firstName ? `${caregiverData.firstName} ${caregiverData.lastName || ''}`.trim() : t('header_care_giver');
-  const fallback = displayName.split(' ').map(n => n[0]).join('');
+  const fallback = displayName.charAt(0).toUpperCase();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">

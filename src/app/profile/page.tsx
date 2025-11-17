@@ -42,6 +42,7 @@ const profileFormSchema = z.object({
   gender: z.enum(['male', 'female', 'other']).optional(),
   relationshipStatus: z.string().optional(),
   numberOfKids: z.coerce.number().min(0).optional(),
+  relationshipToInfant: z.string().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
@@ -73,6 +74,7 @@ export default function ProfilePage() {
       gender: undefined,
       relationshipStatus: '',
       numberOfKids: undefined,
+      relationshipToInfant: '',
     },
   });
 
@@ -87,6 +89,7 @@ export default function ProfilePage() {
         gender: caregiverData.gender || undefined,
         relationshipStatus: caregiverData.relationshipStatus || '',
         numberOfKids: caregiverData.numberOfKids || undefined,
+        relationshipToInfant: caregiverData.relationshipToInfant || '',
       });
     }
   }, [caregiverData, form]);
@@ -278,6 +281,19 @@ export default function ProfilePage() {
                     )}
                   />
               </div>
+              <FormField
+                control={form.control}
+                name="relationshipToInfant"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Relationship to Infant</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Mother, Father, Grandparent" {...field} value={field.value ?? ''} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               {formError && (
                 <p className="text-sm font-medium text-destructive">
